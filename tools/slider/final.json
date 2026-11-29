@@ -1,0 +1,1700 @@
+[
+{
+"job": "p142",
+"file": "3M masker",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Scotch Utility Masker 6810 model 171 label"
+},
+{
+"job": "p060",
+"file": "AMF Dewalt Label",
+"parts": [
+2
+],
+"confidence": "medium",
+"note": "DeWalt Keep Saw Sharp arc label; dark red variant chosen"
+},
+{
+"job": "p019",
+"file": "Alcoa",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Alcoa Forged Aluminum trapezoid sticker"
+},
+{
+"job": "p009",
+"file": "Athol Machine Co",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Athol Machine Co vise label (file is many copies)"
+},
+{
+"job": "p035",
+"file": "BMW Valve Cover",
+"parts": [
+5
+],
+"confidence": "high",
+"note": "Ventilspiel valve cover plate, brown variant like photo"
+},
+{
+"job": "p085",
+"file": "Bennett Pump",
+"parts": [
+4,
+5,
+6
+],
+"confidence": "high",
+"note": "three serial tags 25 1009/4M1475, 25 1009/4M1472, 25 1007/4M8980"
+},
+{
+"job": "p005",
+"file": "Benson",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Benson Chevrolet Roswell dealer tag"
+},
+{
+"job": "p022",
+"file": "Beverly Shear",
+"parts": [
+5
+],
+"confidence": "high",
+"note": "Chicago, Ill., U.S.A. version (no zone number) as in photo"
+},
+{
+"job": "p065",
+"file": "Bridgeport Tibon Ways",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "TIBON Hard Chrome Ways plate"
+},
+{
+"job": "p014",
+"file": "Bridgeport Tibon Ways",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Bridgeport Machines Inc decal for right angle head"
+},
+{
+"job": "p108",
+"file": "Cincinatti Electric Tool",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Cincinnati Electrical Tool Co badge"
+},
+{
+"job": "p069",
+"file": "Craftsman 150 drill  press",
+"parts": [
+1
+],
+"confidence": "medium",
+"note": "striped headband with Craftsman crowntop; model number not visible in photo"
+},
+{
+"job": "p106",
+"file": "Cscan02",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "model tag 103.23130"
+},
+{
+"job": "p092a",
+"file": "Cscan02",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Craftsman General Purpose Motor badge"
+},
+{
+"job": "p056",
+"file": "Cutler Hammer",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "CH Control Cutler Hammer label"
+},
+{
+"job": "p081",
+"file": "Cutler Hammer",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Forward/Reverse switch plate; this drawing rotated 180 degrees matches photo"
+},
+{
+"job": "p114",
+"file": "DRIVE-M-ALL BEARD AND BLUE POINT",
+"parts": [
+5
+],
+"confidence": "high",
+"note": "Beard Drive-M-All instruction label"
+},
+{
+"job": "p068",
+"file": "Baldor Grinder Labels",
+"parts": [
+31
+],
+"confidence": "high",
+"note": "Baldor grinder-buffer cat 762R red plate"
+},
+{
+"job": "p075",
+"file": "Baldor Grinder Labels",
+"parts": [
+52
+],
+"confidence": "high",
+"note": "Baldor S6786 frame 1116C model 107 4/53"
+},
+{
+"job": "p134",
+"file": "Baldor Grinder Labels",
+"parts": [
+40
+],
+"confidence": "high",
+"note": "Baldor S7146 1116C 2/53"
+},
+{
+"job": "p136",
+"file": "Baldor Grinder Labels",
+"parts": [
+37,
+41
+],
+"confidence": "medium",
+"note": "blue Grinders-Buffers plate layout plus its 1250 / 2HP / F885 data text"
+},
+{
+"job": "p076",
+"file": "Baldor Grinder Labels",
+"parts": [
+27,
+56
+],
+"confidence": "high",
+"note": "yellow cat 712 plate + yellow-header Grinder-Buffer 1/3HP plate"
+},
+{
+"job": "p077",
+"file": "Baldor Grinder Labels",
+"parts": [
+62
+],
+"confidence": "high",
+"note": "PB9 dust control unit label"
+},
+{
+"job": "p180",
+"file": "Baldor Grinder Labels",
+"parts": [
+43
+],
+"confidence": "high",
+"note": "Use 60 watt lamp or less 1-405"
+},
+{
+"job": "p197",
+"file": "Baldor Grinder Labels",
+"parts": [
+42,
+44
+],
+"confidence": "high",
+"note": "GA9 1-440 and GA9-2 eye shield labels"
+},
+{
+"job": "gj008",
+"file": "Baldor Grinder Labels",
+"parts": [
+42,
+44
+],
+"confidence": "high",
+"note": "GA9 1-440 and GA9-2 eye shield labels"
+},
+{
+"job": "gj003",
+"file": "Baldor Grinder Labels",
+"parts": [
+42
+],
+"confidence": "high",
+"note": "GA9 lighted eye shield 1-440"
+},
+{
+"job": "gj001",
+"file": "Baldor Grinder Labels",
+"parts": [
+6
+],
+"confidence": "high",
+"note": "low/high voltage connection label 1-230A"
+},
+{
+"job": "p195",
+"file": "Baldor Grinder Labels",
+"parts": [
+6,
+21,
+23
+],
+"confidence": "high",
+"note": "voltage label 1-230A, ON/OFF, rotation LB1009; caution 1-546 not in file"
+},
+{
+"job": "p125",
+"file": "Baldor Grinder Labels",
+"parts": [
+69,
+67,
+68,
+61,
+23,
+53
+],
+"confidence": "high",
+"note": "warning/rotation, warning avis LB1119, Baldor bolt pedestal LB1155, UL 439B, rotation, OSHA"
+},
+{
+"job": "p143",
+"file": "Baldor Grinder Labels",
+"parts": [
+61,
+53
+],
+"confidence": "medium",
+"note": "UL listed grinder 439B and Meets OSHA; caution 1-546 piece not in file"
+},
+{
+"job": "p186",
+"file": "Baldor Grinder Labels",
+"parts": [
+16,
+10
+],
+"confidence": "high",
+"note": "Check and adjust daily + warning/avis LB1119; warning/advertissment piece not in file"
+},
+{
+"job": "p196",
+"file": "Baldor Grinder Labels",
+"parts": [
+71,
+29
+],
+"confidence": "high",
+"note": "vertical gold BALDOR stand label + bolt pedestal warning LB1155"
+},
+{
+"job": "p173",
+"file": "Baldor Grinder Labels",
+"parts": [
+71
+],
+"confidence": "medium",
+"note": "vertical gold BALDOR stand label (drawing shown on blue backing)"
+},
+{
+"job": "p181",
+"file": "Craftsman Grinders",
+"parts": [
+24
+],
+"confidence": "high",
+"note": "3/4 HP model 397.19350"
+},
+{
+"job": "p095",
+"file": "Craftsman Grinders",
+"parts": [
+24
+],
+"confidence": "high",
+"note": "3/4 HP model 397.19350 on grinder"
+},
+{
+"job": "p101",
+"file": "Craftsman Grinders",
+"parts": [
+9
+],
+"confidence": "high",
+"note": "1/2 HP 397.19340, comma wording and serial as photo"
+},
+{
+"job": "p123",
+"file": "Craftsman Grinders",
+"parts": [
+32
+],
+"confidence": "high",
+"note": "3/4 HP 397.19451 Sears Craftsman"
+},
+{
+"job": "p147",
+"file": "Craftsman Grinders",
+"parts": [
+43
+],
+"confidence": "high",
+"note": "1/2 HP commercial 397.19440 pull on/push off"
+},
+{
+"job": "p178",
+"file": "Craftsman Grinders",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "1/2 HP 397.19370"
+},
+{
+"job": "p169",
+"file": "Craftsman Grinders",
+"parts": [
+17
+],
+"confidence": "high",
+"note": "1/3 HP 397.19391 with serial line"
+},
+{
+"job": "p156",
+"file": "Craftsman Grinders",
+"parts": [
+30
+],
+"confidence": "high",
+"note": "1/4 HP 397.19401"
+},
+{
+"job": "p145",
+"file": "Craftsman Grinders",
+"parts": [
+50
+],
+"confidence": "high",
+"note": "3/4 HP commercial, photo reads 397.19671"
+},
+{
+"job": "p202",
+"file": "Craftsman Grinders",
+"parts": [
+50
+],
+"confidence": "high",
+"note": "3/4 HP commercial 397.19671"
+},
+{
+"job": "gj006",
+"file": "Craftsman Grinders",
+"parts": [
+67
+],
+"confidence": "high",
+"note": "1/2 HP commercial 397.19591 with time delay fuse line"
+},
+{
+"job": "gj017",
+"file": "Craftsman Grinders",
+"parts": [
+69
+],
+"confidence": "high",
+"note": "1/2 HP commercial 397.1949"
+},
+{
+"job": "gj011",
+"file": "Craftsman Grinders",
+"parts": [
+45
+],
+"confidence": "high",
+"note": "1/3 HP 397.19581"
+},
+{
+"job": "gj016",
+"file": "Craftsman Grinders",
+"parts": [
+31
+],
+"confidence": "high",
+"note": "1/3 HP 397.19390"
+},
+{
+"job": "gj015",
+"file": "Craftsman Grinders",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "3/4 HP commercial 397.19470"
+},
+{
+"job": "gj004",
+"file": "Craftsman Grinders",
+"parts": [
+10
+],
+"confidence": "high",
+"note": "3/4 HP commercial 397.19450 (crop also holds a crossed-out copy)"
+},
+{
+"job": "gj002",
+"file": "Craftsman Grinders",
+"parts": [
+15
+],
+"confidence": "high",
+"note": "1 HP 397.19360"
+},
+{
+"job": "gj012",
+"file": "Craftsman Grinders",
+"parts": [
+62
+],
+"confidence": "high",
+"note": "black 1/2 HP 257.191400 label; the two gold labels in photo are not in this file"
+},
+{
+"job": "gj014",
+"file": "Craftsman Grinders",
+"parts": [
+48
+],
+"confidence": "medium",
+"note": "257.191401 label; crop also contains a 397.19440 label"
+},
+{
+"job": "p089",
+"file": "Craftsman Grinders",
+"parts": [
+7
+],
+"confidence": "high",
+"note": "1 HP industrial 257.192190"
+},
+{
+"job": "p018",
+"file": "Craftsman Grinders",
+"parts": [
+37
+],
+"confidence": "high",
+"note": "8-in bench grinder 319.190420 black label"
+},
+{
+"job": "p203",
+"file": "Craftsman Grinders",
+"parts": [
+12
+],
+"confidence": "high",
+"note": "Craftsman grinder ball bearings 6 inch"
+},
+{
+"job": "p150",
+"file": "Craftsman Grinders",
+"parts": [
+47
+],
+"confidence": "high",
+"note": "1/2 HP power tool motor, model 397.19821"
+},
+{
+"job": "p079",
+"file": "Craftsman Grinders",
+"parts": [
+49
+],
+"confidence": "high",
+"note": "Power Pak switch label"
+},
+{
+"job": "p111",
+"file": "Craftsman Grinders",
+"parts": [
+54
+],
+"confidence": "high",
+"note": "Warning use only catalog no. 9-2664 saw blade"
+},
+{
+"job": "p029",
+"file": "Craftsman Grinders",
+"parts": [
+70
+],
+"confidence": "high",
+"note": "Sears/Craftsman 17in drill press 1-1/2HP"
+},
+{
+"job": "p028",
+"file": "Craftsman Grinders",
+"parts": [
+66
+],
+"confidence": "high",
+"note": "Guaranteed Highest Quality Craftsman badge"
+},
+{
+"job": "p119",
+"file": "Craftsman Grinders",
+"parts": [
+21
+],
+"confidence": "high",
+"note": "crowntop Craftsman Made in U.S.A. nameplate"
+},
+{
+"job": "gj007",
+"file": "Craftsman Grinders",
+"parts": [
+20
+],
+"confidence": "high",
+"note": "small crowntop Craftsman Sears trade mark lamp label"
+},
+{
+"job": "p182",
+"file": "Craftsman Grinders",
+"parts": [
+35
+],
+"confidence": "medium",
+"note": "Sears Best oval badge artwork"
+},
+{
+"job": "gj009",
+"file": "Craftsman Grinders",
+"parts": [
+14
+],
+"confidence": "high",
+"note": "single-border rotation arrow"
+},
+{
+"job": "p198",
+"file": "Craftsman Grinders",
+"parts": [
+25,
+14,
+26
+],
+"confidence": "high",
+"note": "Skil 150mm label + both rotation arrow styles in photo"
+},
+{
+"job": "p194",
+"file": "Craftsman Grinders",
+"parts": [
+29
+],
+"confidence": "high",
+"note": "Black & Decker Heavy Duty 8 inch bench grinder"
+},
+{
+"job": "p146",
+"file": "Darex",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Darex drill sharpener label, serial 592952"
+},
+{
+"job": "p110",
+"file": "Dayton Motor",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Dayton AC induction motor 5K617F"
+},
+{
+"job": "p155",
+"file": "Dayton Motor",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Dayton bench grinder 1Z707"
+},
+{
+"job": "p030",
+"file": "Dayton Motor",
+"parts": [
+6
+],
+"confidence": "high",
+"note": "Dayton grinder AC motor 1Z706-G"
+},
+{
+"job": "p117",
+"file": "Delta Milwaukee Metal Labels",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Delta Milwaukee nameplate with Delta triangle"
+},
+{
+"job": "p118",
+"file": "Delta Milwaukee Metal Labels",
+"parts": [
+3,
+1
+],
+"confidence": "high",
+"note": "straight 0-3 depth scale and curved 0-40 angle scale"
+},
+{
+"job": "p021",
+"file": "Delta labels",
+"parts": [
+2
+],
+"confidence": "medium",
+"note": "Delta 23-990 8in bench grinder label, photo small"
+},
+{
+"job": "p052",
+"file": "Delta labels",
+"parts": [
+12
+],
+"confidence": "high",
+"note": "Catalog No. 800 label"
+},
+{
+"job": "p092b",
+"file": "Delta labels",
+"parts": [
+4
+],
+"confidence": "medium",
+"note": "Ser. No. plate with round end holes (#5 is notched variant)"
+},
+{
+"job": "p091",
+"file": "Delta labels",
+"parts": [
+15
+],
+"confidence": "high",
+"note": "Triple-Duty grinder model W2268B"
+},
+{
+"job": "p042",
+"file": "Delta labels",
+"parts": [
+14
+],
+"confidence": "high",
+"note": "Triple-Duty grinder style 705-2222"
+},
+{
+"job": "p100",
+"file": "Delta labels",
+"parts": [
+1
+],
+"confidence": "medium",
+"note": "Triple-Duty grinder M-2268 (model field blank in photo; #10 is a copy)"
+},
+{
+"job": "p066",
+"file": "Delta labels",
+"parts": [
+18
+],
+"confidence": "high",
+"note": "1/2 HP repulsion-induction motor Q5002B"
+},
+{
+"job": "p051",
+"file": "Delta labels",
+"parts": [
+23
+],
+"confidence": "high",
+"note": "1 HP repulsion-induction motor CAT-V 9200"
+},
+{
+"job": "p054",
+"file": "Delta labels",
+"parts": [
+6,
+11
+],
+"confidence": "high",
+"note": "Delta patent plate and Marathon Electric plate"
+},
+{
+"job": "p063",
+"file": "Delta labels",
+"parts": [
+19
+],
+"confidence": "medium",
+"note": "small Delta Mfg Co Milwaukee badge strip"
+},
+{
+"job": "p083",
+"file": "Delta switchplates",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Delta Unisaw switch plate"
+},
+{
+"job": "p032",
+"file": "Delta switchplates",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Rockwell Mfg Co Delta switch plate"
+},
+{
+"job": "p120",
+"file": "Dewalt",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "DeWalt trade mark plate, dark background"
+},
+{
+"job": "p020",
+"file": "Diacro shear",
+"parts": [
+7
+],
+"confidence": "high",
+"note": "Di-Acro Shear No. 3 EA-2737"
+},
+{
+"job": "p031",
+"file": "Diacro shear",
+"parts": [
+1
+],
+"confidence": "medium",
+"note": "Capacity 16 gauge mild steel strip; Shear No.4 plate not in photo"
+},
+{
+"job": "p047",
+"file": "Dodge",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Town & Country Dodge Farmington round sticker"
+},
+{
+"job": "p062",
+"file": "Estwing Hammer",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Estwing flag handle label"
+},
+{
+"job": "p015",
+"file": "Ferrari",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Press for emergency engine starting"
+},
+{
+"job": "p103",
+"file": "Ford Air Filter",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "330 CuIn HP190 V8 decal"
+},
+{
+"job": "p104",
+"file": "Ford Air Filter",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Ford heavy duty oil bath air cleaner C4TF-9600-A"
+},
+{
+"job": "p012",
+"file": "GE Motor",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "GE AC motor 5KC45PG75EX"
+},
+{
+"job": "p163",
+"file": "GE Motor",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "GE utility motor 3/4 HP capacitor"
+},
+{
+"job": "p034",
+"file": "Goodall Mower2",
+"parts": [
+36,
+37,
+38,
+39,
+33,
+32,
+30,
+27,
+28,
+20,
+25,
+24,
+26,
+23,
+21,
+22,
+19
+],
+"confidence": "high",
+"note": "Goodall decal sheet: logos and safety decals"
+},
+{
+"job": "p057",
+"file": "Goodall Mower2",
+"parts": [
+18
+],
+"confidence": "high",
+"note": "Goodall G48 nameplate, Bunton Company"
+},
+{
+"job": "p003",
+"file": "Goodall Mower2",
+"parts": [
+15
+],
+"confidence": "high",
+"note": "Bunton GS13 data plate"
+},
+{
+"job": "p001",
+"file": "Goodall Mower2",
+"parts": [
+5,
+1,
+3,
+7,
+13,
+10
+],
+"confidence": "high",
+"note": "Bunton decal set: shields, rectangle, fuel caution, danger"
+},
+{
+"job": "p007",
+"file": "Goodall Mower2",
+"parts": [
+9
+],
+"confidence": "medium",
+"note": "Robin EY15 label (#8 is a copy)"
+},
+{
+"job": "p058",
+"file": "Grainger",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "W.W. Grainger G emblem"
+},
+{
+"job": "p006",
+"file": "HLS lift",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "KW HLS hydraulic lift system label, large size"
+},
+{
+"job": "p053",
+"file": "Hitachi Labels",
+"parts": [
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"confidence": "high",
+"note": "full Hitachi bandsaw label set in photo"
+},
+{
+"job": "p011",
+"file": "Husky Master",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Husky-Master HM-2000"
+},
+{
+"job": "p121",
+"file": "Industrial Textile Supply",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Industrial Textile Supply Co label (same as ...Supply2)"
+},
+{
+"job": "p154",
+"file": "Iso Grifo",
+"parts": [
+6
+],
+"confidence": "high",
+"note": "Fina lubricants chart, English (#10 copy)"
+},
+{
+"job": "p041",
+"file": "Iso Grifo",
+"parts": [
+5
+],
+"confidence": "high",
+"note": "fuse panel label"
+},
+{
+"job": "p070",
+"file": "Jeep2",
+"parts": [
+5
+],
+"confidence": "high",
+"note": "M-725 truck ambulance data plate"
+},
+{
+"job": "p013",
+"file": "John Deere",
+"parts": [
+1,
+4
+],
+"confidence": "high",
+"note": "trencher caution and boom down/up labels in photo"
+},
+{
+"job": "p037",
+"file": "Kennedy Mfg",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Kennedy style 5150-00318977"
+},
+{
+"job": "p094",
+"file": "LeBlond Lathe",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "R.K. LeBlond patent plate, same patent list layout"
+},
+{
+"job": "p096",
+"file": "LeBlond Lathe",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Threads and feeds chart, bottom row 224..128 matches photo"
+},
+{
+"job": "p048",
+"file": "LeBlond Lathe",
+"parts": [
+4,
+6
+],
+"confidence": "high",
+"note": "Set: Regal Built by LeBlond badge and War Finish decal"
+},
+{
+"job": "p023",
+"file": "LUCAS",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Lucas Made in England Model 2MDC /M plate"
+},
+{
+"job": "p002",
+"file": "Leiphart Decatur Chevrolet",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Leiphart Decatur Chevrolet sticker (2 is a near copy)"
+},
+{
+"job": "p016",
+"file": "Master Lock Tag",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Red/yellow PRICE tag"
+},
+{
+"job": "p161",
+"file": "Milwaukee vise",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Milwaukee Tool & Equipment No. 806 label"
+},
+{
+"job": "p024",
+"file": "Peerless Motor",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Peerless 2HP 220/440 with connection diagrams, as in photo"
+},
+{
+"job": "p010",
+"file": "Player Piano",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Remove this block occasionally... sieves label"
+},
+{
+"job": "p115",
+"file": "Player Piano",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Control panel with three round holes Loud Pedal/Soft Bass/Soft Treble"
+},
+{
+"job": "p043",
+"file": "Porter Cable",
+"parts": [
+36
+],
+"confidence": "high",
+"note": "Syracuse Porter-Cable Type B3 2170 nameplate"
+},
+{
+"job": "p199",
+"file": "PC 505 Sander Labels",
+"parts": [
+24,
+32,
+33,
+25
+],
+"confidence": "high",
+"note": "Set in photo: PC circle, Proudly Made in USA, Porter-Cable bar, no-dust icon"
+},
+{
+"job": "p168",
+"file": "Powermatic",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "Red contour cutting radius chart"
+},
+{
+"job": "p131",
+"file": "Powermatic",
+"parts": [
+1
+],
+"confidence": "medium",
+"note": "Powermatic italic bar; photo is chrome version"
+},
+{
+"job": "p159",
+"file": "Misc Labels",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Lisle 91000 Drill Grinder serial 1040"
+},
+{
+"job": "p190",
+"file": "Misc Labels",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Ohio Advertising Display Co. label"
+},
+{
+"job": "p172",
+"file": "Misc Labels",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "Bosch Germany 6 Volt oval"
+},
+{
+"job": "p174",
+"file": "Misc Labels",
+"parts": [
+8
+],
+"confidence": "high",
+"note": "IS8000 Intelligent System label"
+},
+{
+"job": "p187",
+"file": "Misc Labels",
+"parts": [
+9
+],
+"confidence": "high",
+"note": "Guardian H-101 2500 lbs jack label"
+},
+{
+"job": "p176",
+"file": "Misc Labels",
+"parts": [
+13
+],
+"confidence": "high",
+"note": "Delta/Rockwell belt sander Warning, 406-04-754-0001"
+},
+{
+"job": "p050",
+"file": "Metal Craftman Labels",
+"parts": [
+34
+],
+"confidence": "high",
+"note": "1 HP capacitor motor 115.19030"
+},
+{
+"job": "p090",
+"file": "Metal Craftman Labels",
+"parts": [
+32
+],
+"confidence": "high",
+"note": "Repulsion induction motor 551.1938"
+},
+{
+"job": "p036",
+"file": "Metal Craftman Labels",
+"parts": [
+19
+],
+"confidence": "high",
+"note": "Ball Bearing 1/2 HP 115.6332, values match"
+},
+{
+"job": "p165",
+"file": "Metal Craftman Labels",
+"parts": [
+7
+],
+"confidence": "high",
+"note": "Industrial rated 1/2 HP grinder 397.19590"
+},
+{
+"job": "p188",
+"file": "Metal Craftman Labels",
+"parts": [
+8
+],
+"confidence": "high",
+"note": "Craftsman Commercial 1/2 HP grinder 397.19590"
+},
+{
+"job": "p164",
+"file": "Metal Craftman Labels",
+"parts": [
+24
+],
+"confidence": "high",
+"note": "1/3 HP grinder 397.19580"
+},
+{
+"job": "p027",
+"file": "Metal Craftman Labels",
+"parts": [
+51
+],
+"confidence": "high",
+"note": "Vari-Slo speed control band"
+},
+{
+"job": "p049",
+"file": "Metal Craftman Labels",
+"parts": [
+22,
+25
+],
+"confidence": "high",
+"note": "King-Seeley badge and Guaranteed badge with black lettering"
+},
+{
+"job": "p038",
+"file": "Metal Craftman Labels",
+"parts": [
+44,
+11,
+10
+],
+"confidence": "medium",
+"note": "Set: model tag (generic), maroon Guaranteed badge, Dunlap 1/3 HP motor plate"
+},
+{
+"job": "p072",
+"file": "Metal Craftman Labels",
+"parts": [
+26
+],
+"confidence": "medium",
+"note": "Black ON/OFF switch plate with hole"
+},
+{
+"job": "p025",
+"file": "Ramsey Winch Co",
+"parts": [
+3,
+4
+],
+"confidence": "high",
+"note": "Ramsey Winch nameplate B33200R and black clutch warning plate"
+},
+{
+"job": "p097",
+"file": "Rusnok",
+"parts": [
+2
+],
+"confidence": "medium",
+"note": "FORWARD OFF REVERSE label; borderless variant fits photo best"
+},
+{
+"job": "p046",
+"file": "Scheid Auto Label",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Scheid Oldsmobile GMC Trucks Cadillac sticker"
+},
+{
+"job": "p124",
+"file": "Rockwell Motor",
+"parts": [
+19
+],
+"confidence": "high",
+"note": "model 62-610 dual voltage, interchange #7 & #8"
+},
+{
+"job": "p140",
+"file": "Rockwell Motor",
+"parts": [
+14
+],
+"confidence": "high",
+"note": "model 83-311, Doerr Electric"
+},
+{
+"job": "p185",
+"file": "Rockwell Motor",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "23-137 three phase grinder, 1.5 HP"
+},
+{
+"job": "p116",
+"file": "Rockwell Motor",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "three phase motor 438-02-314-0580, 200 V"
+},
+{
+"job": "p135",
+"file": "Rockwell Motor",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "Delta Milwaukee three phase motor PM 86M920"
+},
+{
+"job": "p167",
+"file": "Rockwell Motor",
+"parts": [
+17,
+20
+],
+"confidence": "high",
+"note": "blue Rockwell 438-02-314-0249 label plus Buffer Off/On plate"
+},
+{
+"job": "p162",
+"file": "Rockwell Motor",
+"parts": [
+21
+],
+"confidence": "high",
+"note": "Rockwell series 15-080 serial 1706572 plate"
+},
+{
+"job": "p086",
+"file": "Rockwell Motor",
+"parts": [
+16,
+13
+],
+"confidence": "high",
+"note": "Delta Rockwell round badge and red serial plate"
+},
+{
+"job": "p040",
+"file": "Rockwell Motor",
+"parts": [
+28
+],
+"confidence": "high",
+"note": "ROCKWELL/DELTA headband"
+},
+{
+"job": "p039",
+"file": "Rockwell Motor",
+"parts": [
+31
+],
+"confidence": "high",
+"note": "Rockwell First in Safety LVC decal"
+},
+{
+"job": "p033",
+"file": "Schumacher",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Sure Fire 300 3 amp battery charger"
+},
+{
+"job": "p126",
+"file": "Seko Shaper",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "SECO logo"
+},
+{
+"job": "p067",
+"file": "Shopmaster Drill press",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "yellow/blue Shopmaster Tools tag"
+},
+{
+"job": "p071",
+"file": "Sioux",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Sioux Tools Standard the World Over"
+},
+{
+"job": "p026",
+"file": "Skilsaw",
+"parts": [
+1,
+2
+],
+"confidence": "high",
+"note": "Skilsaw model 107 plate and arched Skilsaw decal"
+},
+{
+"job": "p080",
+"file": "South Bend",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "lubrication chart 441-3"
+},
+{
+"job": "p078",
+"file": "South Bend",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "screw threads and power feeds chart"
+},
+{
+"job": "p004",
+"file": "Space Saver Tire",
+"parts": [
+8
+],
+"confidence": "high",
+"note": "F78 14 KICU tire stencil"
+},
+{
+"job": "p157",
+"file": "Stihl Wood Boss",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Stihl Wood Boss decal"
+},
+{
+"job": "p082a",
+"file": "Taiwan Label",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Conde induction motor C-4024"
+},
+{
+"job": "p082b",
+"file": "Taiwan Label",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "spindle speed RPM table 50/60 Hz"
+},
+{
+"job": "p055",
+"file": "Tap Drill Sizes",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Tap Drill Sizes chart"
+},
+{
+"job": "p151",
+"file": "Union RR Crossing",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Union Pacific grade crossing hotline"
+},
+{
+"job": "p109",
+"file": "Westbrook motors",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Westbrook Motors East Point Georgia"
+},
+{
+"job": "p061",
+"file": "Western Auto",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Western Auto Wizard 4HR4864"
+},
+{
+"job": "p139",
+"file": "Wilton Machine Tag",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Wilton Machinery Division Schiller Park"
+},
+{
+"job": "p073",
+"file": "Wilton Machine Tag",
+"parts": [
+8
+],
+"confidence": "high",
+"note": "Wilton Des Plaines Illinois"
+},
+{
+"job": "gj010",
+"file": "blue point grinder label",
+"parts": [
+2
+],
+"confidence": "medium",
+"note": "Blue Point A.C. motor plate (red/silver); Versa-Vise labels in the photo are not in this file"
+},
+{
+"job": "p074",
+"file": "versavise label",
+"parts": [
+1
+],
+"confidence": "high",
+"note": "Will-Burt Versa-Vise oval badge"
+},
+{
+"job": "p141",
+"file": "saylor beall logo",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Saylor-Beall Air Compressors black/gold tank label"
+},
+{
+"job": "p044",
+"file": "starrett",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "red Starrett Grade A plate, number 957578 matches photo"
+},
+{
+"job": "p177",
+"file": "tap and die set",
+"parts": [
+2
+],
+"confidence": "high",
+"note": "Sears Craftsman Metric Kromedge 59 piece tap and die, No. 9-52096"
+},
+{
+"job": "p138",
+"file": "timken",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "Timken Bearing Equipped decal without 'Tapered Roller', as in photo"
+},
+{
+"job": "p129",
+"file": "total shop planer",
+"parts": [
+18
+],
+"confidence": "high",
+"note": "Total Shop TS 15-6 Planer red label"
+},
+{
+"job": "p133",
+"file": "total shop planer",
+"parts": [
+31
+],
+"confidence": "high",
+"note": "Induction Motor plate, 2 HP 1984 MA- matches photo"
+},
+{
+"job": "p153",
+"file": "vidmar",
+"parts": [
+4
+],
+"confidence": "high",
+"note": "Stanley Vidmar caution label with bee hive"
+},
+{
+"job": "gj005",
+"file": "new metal cm label",
+"parts": [
+3
+],
+"confidence": "high",
+"note": "Craftsman 1/2 HP ball bearing grinder CR 22 E, blank model, red corner dots"
+},
+{
+"job": "p059",
+"file": "six pack",
+"parts": [
+3,
+1
+],
+"confidence": "high",
+"note": "440 Six Pack and 340 Four-Barrel emblem masks, both in photo"
+},
+{
+"job": "p183",
+"file": "sears best",
+"parts": [
+3
+],
+"confidence": "medium",
+"note": "waving USA flag sticker, same flag art"
+}
+]

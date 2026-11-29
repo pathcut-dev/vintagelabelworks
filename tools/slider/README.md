@@ -1,0 +1,22 @@
+# Slider tools (drawing laid over the old-label photo)
+
+Kept off the public site (`_redirects`: /tools/*). Scripts written in the 29 Nov session; paths inside them point at
+that session's scratchpad (`V=...scratchpad/vec/`) - set V to this folder (or wherever drawT/ and over4/ live) first.
+
+- `drawT/<job>.png`: the job's drawing with a transparent background (Flexi file -> Label Vectors SVG -> rendered),
+  cut line (CutContour, magenta) included. `<job>-white.png`: same on white where no transparent copy was kept.
+- `ov4.py <jobs>`: automatic fit (SIFT + homography, flat scans = move/turn/resize only), writes over4/<job>.png at 2x
+  the photo's size; dicts at the top: BASE (photo to fit on), MAT (material: silver default, gold, white, yellow,
+  cream), FLAT, NOFLAT, FORCEH (hand matrices), HOLEJOBS, HULLFILL, CLEARFILM, CUTOK.
+- `pointfit.py JOB PHOTO MAT "dx,dy>px,py;..."`: by hand, 3 point pairs (affine) or 4 (perspective).
+- `cornerfit.py JOB PHOTO x0 y0 x1 y1 x2 y2 x3 y3 [white]`: the drawing's ink box to 4 photo corners.
+- `flatfit.py`: fine-tune move/turn/size on edges.
+- `final.json`: which design file and pieces each job's drawing came from. `jobs.json`: id, title, photos.
+- `cands.txt`: the photo + crop used per job in the last batch.
+
+Rules from the owner: only what is inside the cut line shows, the cut line itself is not drawn; inside the label is
+solid in the material color (white ink on silver/gold = bare material); holes stay open; flat scans get no
+distortion; lasered plates are reversed (black in the file = bare metal); a photo with several labels is split, one
+slider each (`overlays` in data.js); a slider on the new print sets `overlayOn` (marked "Printed").
+Publishing: save over4 as images/work/<job>-overlayNN.webp (a new NN each time so browsers fetch it), set
+`overlay` in assets/js/data.js, raise ?v= on every page's asset links, push main (Cloudflare Pages deploys).
