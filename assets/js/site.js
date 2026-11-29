@@ -105,7 +105,7 @@
     const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
     const p = pairOf(g), rest = restOf(g);
     const top = hasSlider(g)
-      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing: drag the handle to compare</figcaption></figure>`).join("")
+      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${g.levels ? (sl.print ? "Step 2 - the drawing and the finished label" : "Step 1 - the old label and the drawing") : `${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing`}: drag the handle to compare</figcaption></figure>`).join("")
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
     lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
