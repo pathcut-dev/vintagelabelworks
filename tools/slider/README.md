@@ -20,3 +20,13 @@ distortion; lasered plates are reversed (black in the file = bare metal); a phot
 slider each (`overlays` in data.js); a slider on the new print sets `overlayOn` (marked "Printed").
 Publishing: save over4 as images/work/<job>-overlayNN.webp (a new NN each time so browsers fetch it), set
 `overlay` in assets/js/data.js, raise ?v= on every page's asset links, push main (Cloudflare Pages deploys).
+
+## 30 Nov session additions
+Scripts now find their own folder (V= is tools/slider). New helpers: `grid.py` (labelled grid to read points),
+`sheet.py JOB` (all photos + drawing side by side), `blend.py` (55% blend check), `multitag.py` (many small tags in one
+photo, each piece to 4 corners), `clipdark.py` (clip an overlay to its dark border), `publish.py NN job:photo[:old]`.
+pointfit.py options (environment variables): REFINE=1|affine (edge fine-tune), TPS=1 (bend through all points),
+FLOW=n (fine-tune a bent label onto the photo's lines), CLEAR/BARE (boxes left open / bare), PINKLOOSE, ARCHOLES,
+CUTWHITE, KEEPWHITE, BARECOLOR, INKONLY (stencil: only ink shows), ALPHAMASK, ERODE. Every fit used: fits.txt.
+Not done: p028, p131, p059, p138, p049 second badge (drawing differs from the photos), p034 (needs full-size drawing),
+p002 (kept as before/after).
