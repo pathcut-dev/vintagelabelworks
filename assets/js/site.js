@@ -16,7 +16,7 @@
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `<div class="wrap nav">${brand}
-    <nav class="nav-links"><a href="index.html" class="${page === "home" ? "active" : ""}">Work</a><a href="contact.html" class="${page === "contact" ? "active" : ""}">Contact</a></nav></div>`;
+    <nav class="nav-links"><a href="index.html" class="${page === "home" ? "active" : ""}">Work</a><a href="about.html" class="${page === "about" ? "active" : ""}">About</a><a href="contact.html" class="${page === "contact" ? "active" : ""}">Contact</a></nav></div>`;
   document.body.prepend(header);
 
   const footer = document.createElement("footer");
@@ -27,11 +27,17 @@
   document.body.append(footer);
 
   // Big view: new and original side by side, with the story and a "ask about this" button.
+  // A job with no "before" but more photos shows its first extra photo next to the new label.
+  const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "New", g.more[0], ""] : null);
+  const restOf = (g) => (g.more || []).slice(g.before ? 0 : 1);
   function shots(g) {
-    const extra = g.more && g.more.length ? `<span class="more-badge">+${g.more.length} photo${g.more.length > 1 ? "s" : ""}</span>` : "";
-    return extra + (g.before
-      ? `<div class="shots"><div class="shot"><img src="${esc(g.before)}" alt="${esc(g.title)} - original" loading="lazy"><span>Before</span></div><div class="shot new"><img src="${esc(g.after)}" alt="${esc(g.title)} - reproduction" loading="lazy"><span>After</span></div></div>`
-      : `<div class="shots one"><div class="shot new"><img src="${esc(g.after)}" alt="${esc(g.title)}" loading="lazy"><span>New</span></div></div>`);
+    const rest = restOf(g);
+    const extra = rest.length ? `<span class="more-badge">+${rest.length} photo${rest.length > 1 ? "s" : ""}</span>` : "";
+    const p = pairOf(g);
+    const shot = (src, cap, isNew) => `<div class="shot${isNew ? " new" : ""}"><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}" loading="lazy">${cap ? `<span>${cap}</span>` : ""}</div>`;
+    return extra + (p
+      ? `<div class="shots">${shot(p[0], p[1], !g.before)}${shot(p[2], p[3], !!g.before)}</div>`
+      : `<div class="shots one">${shot(g.after, "New", true)}</div>`);
   }
   let lb;
   function open(g) {
@@ -48,12 +54,13 @@
       document.addEventListener("keydown", (e) => e.key === "Escape" && close());
       document.body.append(lb);
     }
-    const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)} - ${cap}"><figcaption>${cap}</figcaption></figure>`;
-    lb.querySelector(".inner").innerHTML = `<div class="big ${g.before ? "" : "one"}">${g.before ? fig(g.before, "Before") : ""}${fig(g.after, g.before ? "After" : "Reproduction")}</div>
-      ${g.more && g.more.length ? `<div class="strip"><span>${g.more.length} more photo${g.more.length > 1 ? "s" : ""}:</span>${g.more.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
+    const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+    const p = pairOf(g), rest = restOf(g);
+    lb.querySelector(".inner").innerHTML = `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>
+      ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
       <div class="btns"><button class="btn ghost light" data-copy>Copy link</button><span class="copied" hidden>Link copied</span></div>
-      ${g.more && g.more.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${g.more.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
+      ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
     lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0;
     const u = new URL(location.href); u.searchParams.set("job", g.id); history.replaceState(null, "", u);

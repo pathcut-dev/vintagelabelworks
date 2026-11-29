@@ -17,7 +17,7 @@
   <div class="wrap">
     <span class="eyebrow">Labels &middot; decals &middot; nameplates</span>
     <h1>Reproduction labels for vintage machines</h1>
-    <p class="lead">Faded, worn or missing label? Send a photo of what's left. I redraw it to the original size, colors and lettering, so your restoration looks like it just left the factory.</p>
+    <p class="lead">A beat-up label makes a restored machine look bad. I redraw old labels to within 0.01" of the original and print them on silver or white vinyl, laminated when they need to stand up to solvents.</p>
     <div class="btns"><a class="btn red" href="contact.html">Ask about a label</a></div>
   </div>
 </section>
@@ -32,13 +32,8 @@
 
 <section class="section" style="padding-top:8px">
   <div class="wrap">
-    <h2>How it works</h2>
-    <div class="steps" style="margin-top:18px">
-      <div><h3>Send photos</h3><p>Use the contact form. A photo straight on, plus the label's size, is ideal.</p></div>
-      <div><h3>Get a price</h3><p>I reply with a quote, usually within a couple of days.</p></div>
-      <div><h3>Approve the proof</h3><p>You see the redrawn label before anything is printed.</p></div>
-      <div><h3>Printed and shipped</h3><p>Durable, laminated material, shipped flat and ready to apply.</p></div>
-    </div>
+    <h2>How I make them</h2>
+    <p class="lead">Each label is scanned and redrawn by hand with vector drawing tools, then printed with solvent inks and machine cut to size. The drawing can take an hour or two for a complex label. <a href="about.html">More about how it's done</a>.</p>
   </div>
 </section>
 
@@ -50,7 +45,7 @@
   document.getElementById("cats").innerHTML = CATEGORIES.map((c) => `
     <a class="cat" href="category.html?c=${c.id}">
       <div class="pic"><img src="${esc(c.image)}" alt="" loading="lazy"></div>
-      <div class="txt"><span class="count">${c.count} restorations</span><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>
+      <div class="txt"><span class="count">${c.count} restoration${c.count === 1 ? "" : "s"}</span><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>
     </a>`).join("");
 </script>
 </body>

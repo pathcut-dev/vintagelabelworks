@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Vintage Label Works</title>
+<meta name="description" content="How Vintage Label Works reproduction labels are made: scanned, redrawn by hand in vector format to within 0.01 inch, printed with solvent inks and machine cut.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+
+<div class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">About</span>
+    <h1>Why I make labels</h1>
+  </div>
+  <div class="about">
+    <div class="story">
+      <p>A beat-up old sticker on a newly restored grinder makes it look bad. Many restorations require that the label be removed, and destroyed in the process, to repaint. When I restore a grinder I go all out: sandblast, paint, new bearings, new cord, new rubber feet. I want my old grinders to have no problem lasting another 20 (or 40) years of heavy use before they look worn out.</p>
+      <p>Besides the old label, my restorations look new. Sometimes I need to remove the old label to sand and paint, and sometimes the old label is damaged and needs to be replaced.</p>
+
+      <h2>How they're made</h2>
+      <p>The labels are drawn on the computer using the old label as a template. I scan the old label, then use vector based drawing tools to make a perfect replica. The labels are within 0.01" of the original.</p>
+      <p>I use professional sign making software for the layout, which allows fast and accurate drawing in vector format and can import and export EPS and PDF files.</p>
+      <p>I print them on silver or white high performance adhesive vinyl using solvent inks, then machine cut them to size (the cutter rounds the corners automatically). The hard part is creating the electronic version of the label: it can take an hour or two for complex ones. The printing and cutting take just a few minutes.</p>
+
+      <h2>Laminated or not</h2>
+      <p>Unlaminated labels are water and light resistant, but alcohol based solvents will damage them. For more durable labels I add a high performance clear laminate before machine cutting. That complicates the cutting, since the machine has to re-orient to the print, but then the labels are impervious to chemicals.</p>
+
+      <div class="btns" style="margin-top:24px"><a class="btn red" href="index.html">See the work</a><a class="btn ghost" href="contact.html">Ask about a label</a></div>
+    </div>
+    <div id="pics"></div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  // Photos from the very first job, the 1978 Baldor grinder (GarageJournal, March 2017).
+  const { esc } = VLW;
+  const first = GALLERY.find((g) => g.id === "gj001");
+  if (first) document.getElementById("pics").innerHTML = [first.before, first.after].filter(Boolean).map((src, i) =>
+    `<figure><img src="${esc(src)}" alt="${esc(first.title)}"><figcaption>${i === 0 && first.before ? "Before" : "The new labels"}: ${esc(first.title)}</figcaption></figure>`).join("");
+</script>
+</body>
+</html>

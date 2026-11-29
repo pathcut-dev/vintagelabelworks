@@ -4,14 +4,15 @@ A plain HTML site (no build step, no server, no monthly fees). Open `index.html`
 
 | Page | What it does |
 |---|---|
-| `index.html` | Short intro, one tile per category, how it works |
+| `index.html` | Short intro, one tile per category, how the labels are made |
+| `about.html` | Why and how the labels are made (from the first GarageJournal post) |
 | `category.html?c=<id>` | Grid of before/after pairs for one category; click one for the big view and story |
 | `contact.html` | Contact form with photos, emailed to you by FormSubmit |
 | `thanks.html` | Shown after a message is sent |
 
 ## Editing
 - **Name, email, Instagram link:** `assets/js/config.js`
-- **Categories and jobs:** `assets/js/data.js`. `CATEGORIES` holds the home page tiles (name, description, cover photo). `GALLERY` has one line per job (category, title, after photo, before photo, story). Photos are in `images/work/`.
+- **Categories and jobs:** `assets/js/data.js`. `CATEGORIES` holds the home page tiles (name, description, cover photo). `GALLERY` has one line per job (category, title, after photo, before photo, story). Photos are in `images/work/`. Jobs `gj001`-`gj017` came from the GarageJournal thread (pages 1-10), added by hand.
 - **Look:** `assets/css/style.css`
 
 ## Contact form (FormSubmit, free, no account)
