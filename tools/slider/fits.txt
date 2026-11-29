@@ -43,3 +43,4 @@ p020 drawing logo filled from the print photo (drawT/p020j.png: inverted drawing
 p070b-e: drawings from owner's Jeep2 sdcut files (inverted, laser), on Jeep2 picture 1 scan crops; b,d REFINE+FLOW=15 FLOWS=8; c FLOWS=25; e REFINE
 p070b-d final: REFINE=1 FLOW=15 FLOWS=12 FLOWEDGE=80 (flow faded out near the plate edge)
 p070a-e: three layers (stack). old: ID on Jeep2 picture 4 crop (50,15,1130,575) REFINE corners; b,d FLOW=15 FLOWS=12 FLOWEDGE=80; c,e REFINE only. print layer: fitH.py (SIFT+ECC) drawing->print photo, print3.py
+p137 drawing: new metal cm label - CRAFTSMAN SEARS ROEBUCK AND CO.sdcut; holes r18; REFINE FLOW=15 FLOWS=12 FLOWEDGE=20 on p137-old; print layer fitH. p148 switch hole r=0.66*yellow disc
