@@ -5,7 +5,8 @@
   "before": null,
   "drop": [
    3
-  ]
+  ],
+  "hide": true
  },
  "p033": {
   "category": "Automotive"
@@ -103,5 +104,41 @@
  "p109": {
   "after": 1,
   "before": null
+ },
+ "p170": {
+  "hide": true
+ },
+ "p192": {
+  "hide": true
+ },
+ "p189": {
+  "hide": true
+ },
+ "p175": {
+  "hide": true
+ },
+ "p201": {
+  "hide": true
+ },
+ "p179": {
+  "hide": true
+ },
+ "p128": {
+  "hide": true
+ },
+ "p087": {
+  "hide": true
+ },
+ "p166": {
+  "hide": true
+ },
+ "p160": {
+  "hide": true
+ },
+ "p045": {
+  "hide": true
+ },
+ "p113": {
+  "hide": true
  }
 }
