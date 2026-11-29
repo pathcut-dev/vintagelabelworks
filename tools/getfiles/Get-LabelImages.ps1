@@ -1,6 +1,6 @@
 # Gathers "Split Files" for Claude: every "picture N.png" as a smaller .jpg (same look, much smaller) and every
 # .sdcut drawing (with any picture inside it taken out, since the pictures come along as the .jpg files - keeps them small).
-# Packs them into zip files of under 20 MB each on your Desktop (ForClaude-1.zip, ForClaude-2.zip, ...), ready to upload
+# Packs them into zip files of under 9 MB each on your Desktop (ForClaude-1.zip, ForClaude-2.zip, ...), ready to upload
 # to GitHub. Nothing in Split Files is changed.
 $ErrorActionPreference = 'Stop'
 $src = 'C:\Users\matts\Desktop\Split Files'
@@ -53,7 +53,7 @@ foreach ($f in $cuts) {
     $gz2.Write($b, 0, $b.Length); $gz2.Close()
   } catch { Copy-Item -LiteralPath $f.FullName -Destination $dir -Force }
 }
-# pack into zips under 20 MB each
+# pack into zips under 9 MB each
 Get-ChildItem $desk -Filter 'ForClaude-*.zip' | Remove-Item -Force; Remove-Item (Join-Path $desk 'ForClaude-too-big.txt') -ErrorAction SilentlyContinue
 $files = Get-ChildItem $work -Recurse -File | Sort-Object FullName
 $n = 1; $size = 0; $batch = @()
@@ -65,11 +65,11 @@ function Pack($list, $num) {
   }
   Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $desk "ForClaude-$num.zip")
 }
-$big = $files | Where-Object { $_.Length -gt 20MB }
+$big = $files | Where-Object { $_.Length -gt 9MB }
 if ($big) { $big | ForEach-Object { "$($_.Directory.Name)\$($_.Name)  $([int]($_.Length/1MB)) MB" } | Set-Content (Join-Path $desk 'ForClaude-too-big.txt') }
-$files = $files | Where-Object { $_.Length -le 20MB }
+$files = $files | Where-Object { $_.Length -le 9MB }
 foreach ($f in $files) {
-  if ($size + $f.Length -gt 20MB -and $batch.Count) { Pack $batch $n; $n++; $size = 0; $batch = @() }
+  if ($size + $f.Length -gt 9MB -and $batch.Count) { Pack $batch $n; $n++; $size = 0; $batch = @() }
   $batch += $f; $size += $f.Length
 }
 if ($batch.Count) { Pack $batch $n }
