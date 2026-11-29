@@ -1,6 +1,6 @@
 # Flat scans: start from the current overlay's fit, then search size + ECC (move/turn only) on edge maps.
 import cv2,numpy as np,sys,json
-V='/tmp/claude-0/-home-user-Design/5faa9533-746d-59bf-90d9-bd9ae018b784/scratchpad/vec/'
+V='/home/user/vintagelabelworks/tools/slider/'
 def emap(g):
     g=cv2.GaussianBlur(g,(3,3),0); gx=cv2.Sobel(g,cv2.CV_32F,1,0); gy=cv2.Sobel(g,cv2.CV_32F,0,1)
     m=cv2.magnitude(gx,gy); m/=m.max()+1e-6; return cv2.GaussianBlur(m,(0,0),2)

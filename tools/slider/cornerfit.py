@@ -1,7 +1,7 @@
 # cornerfit.py JOB BASE x0 y0 x1 y1 x2 y2 x3 y3 [material]: drawing's plate (black/ink bbox) corners -> photo corners
 import cv2,numpy as np,sys
 from PIL import Image
-V='/tmp/claude-0/-home-user-Design/5faa9533-746d-59bf-90d9-bd9ae018b784/scratchpad/vec/'
+V='/home/user/vintagelabelworks/tools/slider/'
 j,base=sys.argv[1],sys.argv[2]; q=np.float32(list(map(float,sys.argv[3:11]))).reshape(4,2)
 P=cv2.imread(base); ph,pw=P.shape[:2]
 D=cv2.imread(V+f'drawT/{j}.png',cv2.IMREAD_UNCHANGED); a=D[:,:,3]
@@ -21,4 +21,4 @@ cv2.imwrite(V+f'over4/{j}.png',out)
 Pi=Image.open(base).convert('RGBA'); Oi=Image.open(V+f'over4/{j}.png').convert('RGBA').resize(Pi.size,Image.LANCZOS); w,h=Pi.size
 A=Pi.copy(); A.alpha_composite(Oi.crop((w//2,0,w,h)),(w//2,0))
 B=Pi.copy(); o2=Oi.copy(); o2.putalpha(o2.split()[3].point(lambda v:int(v*0.55))); B.alpha_composite(o2)
-s=Image.new('RGB',(2*w+10,h)); s.paste(A.convert('RGB'),(0,0)); s.paste(B.convert('RGB'),(w+10,0)); s.thumbnail((1200,500)); s.save(f'/tmp/claude-0/{j}o.png')
+s=Image.new('RGB',(2*w+10,h)); s.paste(A.convert('RGB'),(0,0)); s.paste(B.convert('RGB'),(w+10,0)); s.thumbnail((1200,500)); s.save(V+f'prev/{j}o.png')

@@ -1,20 +1,49 @@
 # pointfit.py JOB BASE MAT "dx,dy>px,py;..."  (3 pairs: affine; 4: perspective) drawing px -> photo px. Mask = inside cut line.
-import cv2,numpy as np,sys
+import cv2,numpy as np,sys,os
 from PIL import Image
-V='/tmp/claude-0/-home-user-Design/5faa9533-746d-59bf-90d9-bd9ae018b784/scratchpad/vec/'
+V='/home/user/vintagelabelworks/tools/slider/'
 j,base,mat=sys.argv[1:4]; pairs=[[list(map(float,s.split(','))) for s in p.split('>')] for p in sys.argv[4].split(';')]
 src=np.float32([p[0] for p in pairs]); dst=np.float32([p[1] for p in pairs])
 P=cv2.imread(base); ph,pw=P.shape[:2]; K=2
 D=cv2.imread(V+f'drawT/{j}.png',cv2.IMREAD_UNCHANGED); h,w=D.shape[:2]; a=D[:,:,3]
-H=cv2.getAffineTransform(src,dst) if len(pairs)==3 else cv2.getPerspectiveTransform(src,dst)
+H=cv2.getAffineTransform(src,dst) if len(pairs)==3 else (cv2.getPerspectiveTransform(src,dst) if len(pairs)==4 else cv2.findHomography(src,dst,0)[0])
 if H.shape[0]==2: H=np.vstack([H,[0,0,1]])
+import os
+if os.environ.get('REFINE'):   # fine-tune: match the drawing's edges to the photo's (ECC), starting from the hand points
+  def gm(x):
+    x=cv2.GaussianBlur(x.astype(np.float32),(0,0),float(os.environ.get('BLUR','2'))); gx=cv2.Sobel(x,cv2.CV_32F,1,0); gy=cv2.Sobel(x,cv2.CV_32F,0,1); m=cv2.magnitude(gx,gy); return m/(m.max()+1e-6)
+  Dw=D[:,:,:3].astype(np.float32)*(D[:,:,3:]/255.0)+255*(1-D[:,:,3:]/255.0); dg=cv2.cvtColor(Dw.astype(np.uint8),cv2.COLOR_BGR2GRAY)
+  wd=cv2.warpPerspective(dg,H,(pw,ph),borderValue=255); wm=cv2.warpPerspective(np.full(dg.shape,255,np.uint8),H,(pw,ph))
+  wm=cv2.erode(wm,np.ones((9,9),np.uint8))
+  pg=cv2.cvtColor(cv2.imread(base),cv2.COLOR_BGR2GRAY)
+  Wc=np.eye(3,dtype=np.float32)
+  mt=cv2.MOTION_AFFINE if os.environ.get('REFINE')=='affine' else cv2.MOTION_HOMOGRAPHY
+  if mt==cv2.MOTION_AFFINE: Wc=Wc[:2]
+  try:
+    cc,Wc=cv2.findTransformECC(gm(pg),gm(wd),Wc,mt,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,300,1e-6),wm,1)
+    if Wc.shape[0]==2: Wc=np.vstack([Wc,[0,0,1]])
+    H=np.linalg.inv(Wc.astype(np.float64))@H; print('ECC',round(cc,3)); print('H',H.tolist())
+  except cv2.error as e: print('ECC failed',e)
 HK=np.diag([K,K,1.0])@H
 b,g,r=[D[:,:,i].astype(int) for i in range(3)]; pk=(r>150)&(g<110)&(b>80)&(b>0.4*r)&(a>40)
+if os.environ.get('PINKLOOSE'): pk=pk|((r>200)&(g<40)&(b>35)&(a>40))   # thin cut line over red ink, blended
 cs,_=cv2.findContours(cv2.morphologyEx(pk.astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
 inside=np.zeros((h,w),np.uint8)
 if cs and cv2.contourArea(max(cs,key=cv2.contourArea))>0.3*h*w: cv2.drawContours(inside,[max(cs,key=cv2.contourArea)],-1,255,-1); inside=cv2.erode(inside,np.ones((3,3),np.uint8))
 else:
   ys,xs=np.nonzero((a>100)&~pk); cv2.fillPoly(inside,[cv2.convexHull(np.stack([xs,ys],1).astype(np.int32))],255)
+# holes: small closed cut-line rings inside the label stay open
+pkm=pk.astype(np.uint8)*255; hs,_=cv2.findContours(pkm,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE)
+for c in hs:
+  ar=cv2.contourArea(c); pe=cv2.arcLength(c,True)
+  if 200<ar<0.05*h*w and 4*np.pi*ar/(pe*pe+1e-6)>0.7: cv2.drawContours(inside,[c],-1,0,-1); cv2.drawContours(inside,[c],-1,0,3)
+  elif os.environ.get('ARCHOLES') and len(c)>20:   # hole line only partly visible: fit a circle to the arc
+    x,y,ww,hh=cv2.boundingRect(c)
+    if 30<ww<300 and 20<hh<300:
+      (cx,cy),(ea,eb),_=cv2.fitEllipse(c); rr=(ea+eb)/4
+      if 0.4*ww<rr<0.7*ww: cv2.circle(inside,(int(cx),int(cy)),int(rr+1),0,-1)
+for r in filter(None,os.environ.get('CLEAR','').split(';')):   # drawing areas left open (part not in the drawing, e.g. a printed picture)
+  x0,y0,x1,y1=map(int,r.split(',')); inside[y0:y1,x0:x1]=0
 W=cv2.warpPerspective(D,HK,(pw*K,ph*K),flags=cv2.INTER_AREA); M=cv2.warpPerspective(inside,HK,(pw*K,ph*K))
 base_c={'white':(255,255,255),'silver':(200,200,198),'gold':(70,165,205),'yellow':(25,215,250)}[mat]
 S=np.full((ph*K,pw*K,3),base_c,np.float32)
@@ -27,4 +56,4 @@ cv2.imwrite(V+f'over4/{j}.png',out)
 Pi=Image.open(base).convert('RGBA'); Oi=Image.open(V+f'over4/{j}.png').convert('RGBA').resize(Pi.size,Image.LANCZOS); w2,h2=Pi.size
 A=Pi.copy(); A.alpha_composite(Oi.crop((w2//2,0,w2,h2)),(w2//2,0))
 B=Pi.copy(); o2=Oi.copy(); o2.putalpha(o2.split()[3].point(lambda v:int(v*0.55))); B.alpha_composite(o2)
-s=Image.new('RGB',(2*w2+10,h2)); s.paste(A.convert('RGB'),(0,0)); s.paste(B.convert('RGB'),(w2+10,0)); s.thumbnail((1200,560)); s.save(f'/tmp/claude-0/{j}o.png')
+s=Image.new('RGB',(2*w2+10,h2)); s.paste(A.convert('RGB'),(0,0)); s.paste(B.convert('RGB'),(w2+10,0)); s.thumbnail((1200,560)); s.save(V+f'prev/{j}o.png')
