@@ -24,6 +24,7 @@ if os.environ.get('REFINE'):   # fine-tune: match the drawing's edges to the pho
     if Wc.shape[0]==2: Wc=np.vstack([Wc,[0,0,1]])
     H=np.linalg.inv(Wc.astype(np.float64))@H; print('ECC',round(cc,3)); print('H',H.tolist())
   except cv2.error as e: print('ECC failed',e)
+import json as _js; _js.dump(np.asarray(H).tolist(),open(V+f'over4/{j}.H.json','w'))
 HK=np.diag([K,K,1.0])@H
 b,g,r=[D[:,:,i].astype(int) for i in range(3)]; pk=(r>150)&(g<110)&(b>80)&(b>0.4*r)&(a>40)
 if os.environ.get('PINKLOOSE'): pk=pk|((r>200)&(g<40)&(b>35)&(a>40))   # thin cut line over red ink, blended
