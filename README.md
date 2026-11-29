@@ -31,3 +31,5 @@ A plain HTML site (no build step, no server, no monthly fees). Open `index.html`
 ## mattblast.com forwarding to vintagelabelworks.com
 1. In the **mattblast.com** zone > **DNS**: add an `A` record, name `@`, IPv4 `192.0.2.1`, Proxy **on** (orange cloud). Add the same with name `www`. This placeholder address is never contacted; Cloudflare answers first.
 2. **Rules** > **Redirect Rules** > **Create rule**: "All incoming requests", then "Dynamic" redirect to `concat("https://vintagelabelworks.com", http.request.uri.path)`, status **301**, preserve query string.
+
+**After changing a file in `assets/`:** raise the `?v=` number on its links in every page (index, about, category, contact, thanks), so browsers fetch the new copy at once.

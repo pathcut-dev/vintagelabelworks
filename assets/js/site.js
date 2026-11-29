@@ -47,7 +47,6 @@
       lb.innerHTML = `<button class="x" aria-label="Close">&times;</button><div class="inner"></div>`;
       lb.addEventListener("click", (e) => {
         if (e.target === lb || e.target.closest(".x")) return close();
-        if (e.target.closest("[data-copy]")) copyLink();
         const t = e.target.closest("[data-more]");
         if (t) lb.querySelector("#more-" + t.dataset.more).scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -61,7 +60,6 @@
       ${g.overlay && g.before ? `<figure class="compare"><div class="cmp" style="--x:50%"><img src="${esc(g.before)}" alt="${esc(g.title)} - old label"><img class="ov" src="${esc(g.overlay)}" alt="${esc(g.title)} - the drawing on the old label"><input type="range" min="0" max="100" value="50" aria-label="Slide between the old label and the drawing"></div><figcaption>The drawing on the old label: drag to compare</figcaption></figure>` : ""}
       ${g.drawing ? `<figure class="drawing"><img src="${esc(g.drawing)}" alt="${esc(g.title)} - the drawing" loading="lazy"><figcaption>The drawing</figcaption></figure>` : ""}
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
-      <div class="btns"><button class="btn ghost light" data-copy>Copy link</button><span class="copied" hidden>Link copied</span></div>
       ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
     const cmp = lb.querySelector(".cmp");
@@ -75,12 +73,5 @@
     lb.classList.remove("open"); document.body.style.overflow = "";
     const u = new URL(location.href); u.searchParams.delete("job"); history.replaceState(null, "", u);
   }
-  async function copyLink() {
-    const done = lb.querySelector(".copied");
-    try { await navigator.clipboard.writeText(location.href); done.textContent = "Link copied"; }
-    catch { done.textContent = location.href; }  // no clipboard access: show the link to copy by hand
-    done.hidden = false;
-  }
-
   window.VLW = { esc, shots, open };
 })();
