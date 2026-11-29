@@ -28,7 +28,7 @@
 
   // Big view: new and original side by side, with the story and a "ask about this" button.
   // A job with no "before" but more photos shows its first extra photo next to the new label.
-  const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "New", g.more[0], ""] : null);
+  const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "", g.more[0], ""] : null);
   // A job with a slider shows its after photo among the extra photos instead.
   // Several labels in one photo: each has its own slider ("overlays"); one label: "overlay" over the before photo.
   const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn && g.overlayOn !== g.after }] : []);
@@ -58,7 +58,7 @@
     const shot = (src, cap, isNew) => `<div class="shot${isNew ? " new" : ""}"><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}" loading="lazy">${cap ? `<span>${cap}</span>` : ""}</div>`;
     return extra + (p
       ? `<div class="shots">${shot(p[0], p[1], !g.before)}${shot(p[2], p[3], !!g.before)}</div>`
-      : `<div class="shots one">${shot(g.after, "New", true)}</div>`);
+      : `<div class="shots one">${shot(g.after, "", true)}</div>`);
   }
 
   // Dragging a slider (on a tile or in the big view). A tap without dragging is left as a click (opens the job).
