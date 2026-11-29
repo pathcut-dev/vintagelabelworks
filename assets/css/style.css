@@ -145,3 +145,17 @@ input[type=file] { padding: 9px; background: var(--paper-2); }
 .about figure { margin: 0 0 18px; }
 .about figure img { width: 100%; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--photo); }
 .about figcaption { font-size: .85rem; color: var(--ink-2); margin-top: 6px; }
+
+/* the vector drawing of the label, in the big view */
+.lightbox figure.drawing { margin: 14px 0 0; max-width: 700px; }
+.lightbox figure.drawing img { width: 100%; max-height: 60vh; object-fit: contain; background: #fff; border-radius: 6px; padding: 12px; }
+.lightbox figure.drawing figcaption { font: 600 .8rem var(--head); letter-spacing: .14em; text-transform: uppercase; margin-top: 6px; }
+
+/* slider: the old label on the left, the drawing laid over it on the right */
+.lightbox figure.compare { margin: 18px 0 0; max-width: min(700px, 100%, 56vh); }
+.cmp { position: relative; border-radius: 6px; overflow: hidden; background: #111; touch-action: pan-y; }
+.cmp img { width: 100%; height: auto; display: block; }
+.cmp img.ov { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--x)); }
+.cmp::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1px; background: var(--brass); box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.lightbox figure.compare figcaption { font: 600 .8rem var(--head); letter-spacing: .14em; text-transform: uppercase; margin-top: 6px; }

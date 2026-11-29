@@ -58,10 +58,14 @@
     const p = pairOf(g), rest = restOf(g);
     lb.querySelector(".inner").innerHTML = `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
+      ${g.overlay && g.before ? `<figure class="compare"><div class="cmp" style="--x:50%"><img src="${esc(g.before)}" alt="${esc(g.title)} - old label"><img class="ov" src="${esc(g.overlay)}" alt="${esc(g.title)} - the drawing on the old label"><input type="range" min="0" max="100" value="50" aria-label="Slide between the old label and the drawing"></div><figcaption>The drawing on the old label: drag to compare</figcaption></figure>` : ""}
+      ${g.drawing ? `<figure class="drawing"><img src="${esc(g.drawing)}" alt="${esc(g.title)} - the drawing" loading="lazy"><figcaption>The drawing</figcaption></figure>` : ""}
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
       <div class="btns"><button class="btn ghost light" data-copy>Copy link</button><span class="copied" hidden>Link copied</span></div>
       ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
+    const cmp = lb.querySelector(".cmp");
+    if (cmp) cmp.querySelector("input").addEventListener("input", (e) => cmp.style.setProperty("--x", e.target.value + "%"));
     lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0;
     const u = new URL(location.href); u.searchParams.set("job", g.id); history.replaceState(null, "", u);
     lb.querySelector(".x").focus();
