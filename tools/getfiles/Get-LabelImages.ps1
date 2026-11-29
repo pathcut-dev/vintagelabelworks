@@ -1,6 +1,7 @@
-# Gathers the pictures from "Split Files" for Claude: every "picture N.png" as a smaller .jpg (same look, much smaller),
-# plus 3 sample .sdcut files (to test whether Claude can read that file type). Packs them into zip files of
-# under 24 MB each on your Desktop (ForClaude-1.zip, ForClaude-2.zip, ...), ready to upload to GitHub.
+# Gathers "Split Files" for Claude: every "picture N.png" as a smaller .jpg (same look, much smaller) and every
+# .sdcut drawing (with any picture inside it taken out, since the pictures come along as the .jpg files - keeps them small).
+# Packs them into zip files of under 24 MB each on your Desktop (ForClaude-1.zip, ForClaude-2.zip, ...), ready to upload
+# to GitHub. Nothing in Split Files is changed.
 $ErrorActionPreference = 'Stop'
 $src = 'C:\Users\matts\Desktop\Split Files'
 if (-not (Test-Path $src)) { $src = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Split Files' }
@@ -31,14 +32,22 @@ foreach ($p in $pics) {
     $g.Dispose(); $bmp.Dispose(); $img.Dispose()
   } catch { Write-Warning "Skipped $($p.FullName): $_" }
 }
-# three small sample design files
-$samples = @('Rusnok\Rusnok - FORWARD OFF REVERSE.sdcut', 'Tap Drill Sizes\Tap Drill Sizes - shape 1.sdcut', 'Delta labels\Delta labels - ON WHITE (CMYK RED).sdcut')
-foreach ($f in $samples) {
-  $full = Join-Path $src $f
-  if (Test-Path -LiteralPath $full) {
-    $dir = Join-Path $work (Split-Path $f -Parent); New-Item -ItemType Directory $dir -Force | Out-Null
-    Copy-Item -LiteralPath $full -Destination $dir
-  }
+# every drawing, pictures inside taken out
+$cuts = Get-ChildItem $src -Recurse -Filter '*.sdcut'
+$i = 0
+foreach ($f in $cuts) {
+  $i++; Write-Progress -Activity 'Copying drawings' -Status $f.Name -PercentComplete (100 * $i / $cuts.Count)
+  try {
+    $dir = Join-Path $work $f.Directory.Name; New-Item -ItemType Directory $dir -Force | Out-Null
+    $dest = Join-Path $dir $f.Name
+    $in = [IO.File]::OpenRead($f.FullName)
+    $gz = New-Object IO.Compression.GZipStream($in, [IO.Compression.CompressionMode]::Decompress)
+    $rd = New-Object IO.StreamReader($gz, [Text.Encoding]::UTF8); $text = $rd.ReadToEnd(); $rd.Close()
+    $text = [Regex]::Replace($text, 'href="data:image/[^"]*"', 'href=""')
+    $out = [IO.File]::Create($dest)
+    $gz2 = New-Object IO.Compression.GZipStream($out, [IO.Compression.CompressionLevel]::Optimal)
+    $b = [Text.Encoding]::UTF8.GetBytes($text); $gz2.Write($b, 0, $b.Length); $gz2.Close()
+  } catch { Copy-Item -LiteralPath $f.FullName -Destination $dir -Force }
 }
 # pack into zips under 24 MB each
 Get-ChildItem $desk -Filter 'ForClaude-*.zip' | Remove-Item -Force
