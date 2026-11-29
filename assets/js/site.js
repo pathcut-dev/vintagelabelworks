@@ -30,13 +30,13 @@
   // A job with no "before" but more photos shows its first extra photo next to the new label.
   const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "New", g.more[0], ""] : null);
   // A job with a slider shows its after photo among the extra photos instead.
-  const hasSlider = (g) => !!(g.overlay && g.before);
-  const restOf = (g) => (hasSlider(g) ? [g.after, ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
+  const hasSlider = (g) => !!(g.overlay && (g.overlayOn || g.before));
+  const restOf = (g) => (hasSlider(g) ? [...(g.overlayOn ? [] : [g.after]), ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
   const slider = (g, lazy) => `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
-    <img src="${esc(g.before)}" alt="${esc(g.title)} - old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <img src="${esc(g.overlayOn || g.before)}" alt="${esc(g.title)} - ${g.overlayOn ? "the print" : "old label"}"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov" src="${esc(g.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
-    <span class="tag l">Old</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
+    <span class="tag l">${g.overlayOn ? "Printed" : "Old"}</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
   // The slider takes the old photo's shape, as big as fits its box, so the handle always runs across the label.
   function fit(el) {
     const img = el.querySelector("img"); if (!img || !img.naturalWidth) return;
@@ -102,7 +102,7 @@
     const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
     const p = pairOf(g), rest = restOf(g);
     const top = hasSlider(g)
-      ? `<figure class="compare">${slider(g, false)}<figcaption>The old label and the drawing: drag the handle to compare</figcaption></figure>`
+      ? `<figure class="compare">${slider(g, false)}<figcaption>${g.overlayOn ? "The printed label" : "The old label"} and the drawing: drag the handle to compare</figcaption></figure>`
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
     lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
