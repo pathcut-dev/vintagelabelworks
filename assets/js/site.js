@@ -36,7 +36,11 @@
   const hasSlider = (g) => slidesOf(g).length > 0;
   const restOf = (g) => { if (!hasSlider(g)) return (g.more || []).slice(g.before ? 0 : 1); const on = new Set(slidesOf(g).map((s) => s.on)); return [...[g.after, g.before].filter((x) => x && !on.has(x)), ...(g.more || []).filter((x) => !on.has(x))]; };
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
-  const slider = (g, lazy, sl = slidesOf(g)[0]) => `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+  const slider = (g, lazy, sl = slidesOf(g)[0]) => sl.print3 ? `<div class="cmpbox"><div class="cmp three" data-cmp data-three="1" role="slider" tabindex="0" aria-label="Drag the two handles to compare the old label, the drawing and the finished label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" style="--x:33%;--y:67%">
+    <img src="${esc(sl.on)}" alt="${esc(g.title)} - old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <img class="ov2" src="${esc(sl.print3)}" alt="${esc(g.title)} - the finished label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <span class="tag l">Old</span><span class="tag m">Drawing</span><span class="tag r p">Printed</span><span class="knob" aria-hidden="true"></span><span class="knob k2" aria-hidden="true"></span></div></div>` : `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
     <img src="${esc(sl.on)}" alt="${esc(g.title)} - ${sl.print ? "the print" : "old label"}"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <span class="tag l">${sl.print ? "Printed" : "Old"}</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
@@ -64,12 +68,19 @@
 
   // Dragging a slider (on a tile or in the big view). A tap without dragging is left as a click (opens the job).
   let drag = null;
-  const setX = (el, x) => { x = Math.max(0, Math.min(100, x)); el.style.setProperty("--x", x + "%"); el.setAttribute("aria-valuenow", Math.round(x)); };
+  const getV = (el, k) => parseFloat(el.style.getPropertyValue("--" + k));
+  // three layers (old, drawing, print): two handles, --x (drawing starts) and --y (print starts), x never past y
+  const setX = (el, x, k = el.dataset.three ? el.dataset.k || "y" : "x") => {
+    x = Math.max(0, Math.min(100, x));
+    if (el.dataset.three) x = k === "x" ? Math.min(x, getV(el, "y")) : Math.max(x, getV(el, "x"));
+    el.style.setProperty("--" + k, x + "%"); el.setAttribute("aria-valuenow", Math.round(x));
+  };
   const xAt = (el, e) => { const r = el.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
   document.addEventListener("pointerdown", (e) => {
     const el = e.target.closest("[data-cmp]");
     if (!el || e.button > 0) return;
     drag = { el, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId };
+    if (el.dataset.three) { const p = xAt(el, e), ax = getV(el, "x"), ay = getV(el, "y"); el.dataset.k = Math.abs(p - ax) < Math.abs(p - ay) || (ax === ay && p < ax) ? "x" : "y"; }
   });
   document.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -85,7 +96,7 @@
   document.addEventListener("keydown", (e) => {
     const el = e.target.closest && e.target.closest("[data-cmp]");
     if (!el || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
-    setX(el, parseFloat(el.style.getPropertyValue("--x")) + (e.key === "ArrowLeft" ? -5 : 5)); e.preventDefault(); e.stopPropagation();
+    const k = el.dataset.three ? el.dataset.k || "y" : "x"; setX(el, getV(el, k) + (e.key === "ArrowLeft" ? -5 : 5), k); e.preventDefault(); e.stopPropagation();
   });
 
   let lb;
@@ -105,7 +116,7 @@
     const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
     const p = pairOf(g), rest = restOf(g);
     const top = hasSlider(g)
-      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${g.levels ? (sl.print ? "Step 2 - the drawing and the finished label" : "Step 1 - the old label and the drawing") : `${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing`}: drag the handle to compare</figcaption></figure>`).join("")
+      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${sl.print3 ? "The old label, the drawing and the finished label: drag the two handles to compare" : `${g.levels ? (sl.print ? "Step 2 - the drawing and the finished label" : "Step 1 - the old label and the drawing") : `${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing`}: drag the handle to compare`}</figcaption></figure>`).join("")
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
     lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}

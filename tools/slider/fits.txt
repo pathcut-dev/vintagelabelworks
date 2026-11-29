@@ -39,3 +39,4 @@ p141 on the new print (old label's bowtie proportions differ from drawing) ALPHA
 p020 holes cut (r16 at 65,245 / 1135,245), ALPHAMASK=1; p083 switch hole cut rect 585,701-780,1137 in overlay8; p070 ID plate inverted on p070-old.jpg KEEPWHITE REFINE FLOW=21 FLOWS=20; p070 split into p070b-e (no drawings yet)
 p083p (print) CLEAR=298,493,393,707;300,30,392,142;300,1060,392,1170 REFINE=1 on sl/p083p.jpg(=p083-new) silver "345,97>445.5,72;345,1103>447,790;298,493>412,333;392,706>480,490;72,762>236,524;622,1047>652,751;72,272>254,187;625,272>637,187"
 p020p on sl/p020.jpg (print) ALPHAMASK REFINE "68,72>50,68;68,437>54,351;472,72>351,68;472,437>353,351;512,72>376,67;1130,72>878,58;1130,437>880,350;65,245>40,200;1135,245>866,200"; levels:true = two sliders old/drawing then drawing/print
+p020 drawing logo filled from the print photo (drawT/p020j.png: inverted drawing had a blank oval)
