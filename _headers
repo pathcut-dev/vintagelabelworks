@@ -1,0 +1,16 @@
+# Pages, styles and data are checked for a newer copy on every visit, so changes show at once.
+# Photos keep their normal caching (a changed photo gets a new file name).
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/about*
+  Cache-Control: no-cache
+/category*
+  Cache-Control: no-cache
+/contact*
+  Cache-Control: no-cache
+/thanks*
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: no-cache

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact - Vintage Label Works</title>
-<meta name="description" content="Ask about a reproduction label. Send photos of the original label.">
+<meta name="description" content="Questions about a reproduction label or a restoration? Send a message to Vintage Label Works.">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body data-page="contact">
 
 <div class="wrap section">
   <span class="eyebrow">Contact</span>
   <h1>Ask about a label</h1>
-  <p class="lead">Tell me about the machine and attach photos of the old label, even if it's barely readable. I'll reply by email.</p>
+  <p class="lead">Have a question about a label or a restoration? Send a message, with photos if you have them, even of a label that's barely readable. I'll reply by email.</p>
 
   <div class="contact" style="margin-top:28px">
     <form id="form" method="POST" enctype="multipart/form-data">
@@ -28,14 +28,14 @@
         <div><label for="machine">Machine <span class="opt">(make, model, year)</span></label><input id="machine" name="machine" placeholder="e.g. Craftsman 397.19340 grinder"></div>
         <div><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
       </div>
-      <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="Label size, how many you need, colors, anything else"></textarea></div>
+      <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="Your question, the label's size and colors, anything else"></textarea></div>
       <div>
         <label for="photos">Photos <span class="opt">(up to 5)</span></label>
         <input id="photos" name="attachment" type="file" accept="image/*" multiple>
         <p class="hint" id="photo-hint">Straight-on photos in daylight work best. Photos are shrunk before sending.</p>
       </div>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_subject" id="subject" value="New label request - Vintage Label Works">
+      <input type="hidden" name="_subject" id="subject" value="New message - Vintage Label Works">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" id="next">
       <div id="msg"></div>
@@ -43,21 +43,20 @@
     </form>
 
     <aside class="side">
-      <h3>Good to include</h3>
+      <h3>If it's about a label</h3>
       <ul>
         <li>A photo of the whole label, straight on</li>
         <li>Close-ups of small text or numbers</li>
         <li>The label's width and height, or a ruler in the photo</li>
-        <li>How many you need</li>
       </ul>
       <p style="margin:14px 0 0;color:var(--ink-2);font-size:.92rem">I don't make VIN plates, serial number or certification tags.</p>
     </aside>
   </div>
 </div>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/site.js?v=2"></script>
 <script>
   const form = document.getElementById("form"), msg = document.getElementById("msg"), photos = document.getElementById("photos");
   const to = SITE.formId || SITE.email;
