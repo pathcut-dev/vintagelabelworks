@@ -31,7 +31,7 @@
   const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "", g.more[0], ""] : null);
   // A job with a slider shows its after photo among the extra photos instead.
   // Several labels in one photo: each has its own slider ("overlays"); one label: "overlay" over the before photo.
-  const OLDON = new Set(["p020", "p200", "p052", "p178", "p074", "p039", "p041", "p022", "p003", "p062", "p110", "p153"]); // overlayOn is a photo of the old label
+  const OLDON = new Set(["p070e", "p070d", "p070c", "p070b", "p020", "p200", "p052", "p178", "p074", "p039", "p041", "p022", "p003", "p062", "p110", "p153"]); // overlayOn is a photo of the old label
   const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn && g.overlayOn !== g.after && !OLDON.has(g.id) }] : []);
   const hasSlider = (g) => slidesOf(g).length > 0;
   const restOf = (g) => { if (!hasSlider(g)) return (g.more || []).slice(g.before ? 0 : 1); const on = new Set(slidesOf(g).map((s) => s.on)); return [...[g.after, g.before].filter((x) => x && !on.has(x)), ...(g.more || []).filter((x) => !on.has(x))]; };

@@ -68,6 +68,9 @@ if os.environ.get('FLOW'):   # fine-tune a bent label: smooth local shift of the
   pg=cv2.createCLAHE(3.0,(8,8)).apply(pg); wg=cv2.createCLAHE(3.0,(8,8)).apply(wg)
   fl=cv2.calcOpticalFlowFarneback(pg,wg,None,0.5,4,int(os.environ.get('FLOW')),5,7,1.5,0)
   sg=float(os.environ.get('FLOWS','25')); fl[...,0]=cv2.GaussianBlur(fl[...,0],(0,0),sg); fl[...,1]=cv2.GaussianBlur(fl[...,1],(0,0),sg)
+  if os.environ.get('FLOWEDGE'):   # keep the outer edge straight: no local bend near the label's edge
+    dt=cv2.distanceTransform((M>0).astype(np.uint8),cv2.DIST_L2,5); wt=np.clip(dt/float(os.environ['FLOWEDGE']),0,1)
+    fl*=wt[...,None]
   print('flow max',np.abs(fl).max())
   yy,xx=np.mgrid[0:ph*K,0:pw*K].astype(np.float32); mx_=xx+fl[...,0]; my_=yy+fl[...,1]
   W=cv2.remap(W,mx_,my_,cv2.INTER_LINEAR,borderValue=(0,0,0,0)); M=cv2.remap(M,mx_,my_,cv2.INTER_NEAREST,borderValue=0)
