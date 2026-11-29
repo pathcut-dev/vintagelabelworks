@@ -30,13 +30,15 @@
   // A job with no "before" but more photos shows its first extra photo next to the new label.
   const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "New", g.more[0], ""] : null);
   // A job with a slider shows its after photo among the extra photos instead.
-  const hasSlider = (g) => !!(g.overlay && (g.overlayOn || g.before));
-  const restOf = (g) => (hasSlider(g) ? [...(g.overlayOn ? [] : [g.after]), ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
+  // Several labels in one photo: each has its own slider ("overlays"); one label: "overlay" over the before photo.
+  const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn }] : []);
+  const hasSlider = (g) => slidesOf(g).length > 0;
+  const restOf = (g) => (hasSlider(g) ? [...(g.overlayOn ? [] : [g.after]), ...(g.overlays ? [g.before] : []), ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
-  const slider = (g, lazy) => `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
-    <img src="${esc(g.overlayOn || g.before)}" alt="${esc(g.title)} - ${g.overlayOn ? "the print" : "old label"}"${lazy ? ' loading="lazy"' : ""} draggable="false">
-    <img class="ov" src="${esc(g.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
-    <span class="tag l">${g.overlayOn ? "Printed" : "Old"}</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
+  const slider = (g, lazy, sl = slidesOf(g)[0]) => `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+    <img src="${esc(sl.on)}" alt="${esc(g.title)} - ${sl.print ? "the print" : "old label"}"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <span class="tag l">${sl.print ? "Printed" : "Old"}</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
   // The slider takes the old photo's shape, as big as fits its box, so the handle always runs across the label.
   function fit(el) {
     const img = el.querySelector("img"); if (!img || !img.naturalWidth) return;
@@ -102,7 +104,7 @@
     const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
     const p = pairOf(g), rest = restOf(g);
     const top = hasSlider(g)
-      ? `<figure class="compare">${slider(g, false)}<figcaption>${g.overlayOn ? "The printed label" : "The old label"} and the drawing: drag the handle to compare</figcaption></figure>`
+      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing: drag the handle to compare</figcaption></figure>`).join("")
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
     lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
