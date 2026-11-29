@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider styles - Vintage Label Works</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=49">
+<style>
+  /* A page only for choosing between the two three-layer slider styles. Not linked from the site. */
+  .styles { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  .styles h1 { font-family: var(--head); margin: 0 0 6px; }
+  .styles > p { margin: 0 0 22px; color: var(--ink-2); max-width: 760px; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 820px) { .pick { grid-template-columns: 1fr; } }
+  .pick section { background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 14px; }
+  .pick h2 { font-family: var(--head); font-size: 1.4rem; margin: 0 0 4px; }
+  .pick .how { margin: 0 0 12px; font-size: .95rem; color: var(--ink-2); }
+  .pick .cmpbox { aspect-ratio: 1 / 1; background: #111; border-radius: 6px; }
+  .pick .reset { margin-top: 10px; font: 600 .8rem var(--head); letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="styles">
+  <h1>Which three-layer slider do you like?</h1>
+  <p>Both use exactly the same three pictures: the old Craftsman 115.7575 plate, your drawing, and the finished plate. Drag either handle on each one, and try dragging one handle past the other: that is where they behave differently.</p>
+  <div class="pick">
+    <section>
+      <h2>Style A: finished plate on top</h2>
+      <p class="how">The finished plate always shows right of its own handle. Drag it past the other handle and it covers the drawing (the "Drawing" tag hides). This is the Delta style.</p>
+      <div class="cmpbox"><div class="cmp three stack" data-cmp data-three="1" style="--x:33%;--y:67%">
+        <img src="images/work/p137-old.jpg" alt="Old plate" draggable="false">
+        <img class="ov" src="images/work/p137-overlay23.webp" alt="Drawing" draggable="false">
+        <img class="ov2" src="images/work/p137-pr23.webp" alt="Finished plate" draggable="false">
+        <span class="tag l">Old</span><span class="tag m">Drawing</span><span class="tag r p">Printed</span><span class="knob"></span><span class="knob k2"></span>
+      </div></div>
+      <button class="reset" type="button">Put the handles back</button>
+    </section>
+    <section>
+      <h2>Style B: drawing always in the middle</h2>
+      <p class="how">Old plate left of both handles, drawing between them, finished plate right of both. When the handles cross they just swap jobs, so the drawing never disappears.</p>
+      <div class="cmpbox"><div class="cmp three" data-cmp data-three="1" style="--x:33%;--y:67%">
+        <img src="images/work/p137-old.jpg" alt="Old plate" draggable="false">
+        <img class="ov" src="images/work/p137-overlay23.webp" alt="Drawing" draggable="false">
+        <img class="ov2" src="images/work/p137-pr23.webp" alt="Finished plate" draggable="false">
+        <span class="tag l">Old</span><span class="tag m">Drawing</span><span class="tag r p">Printed</span><span class="knob"></span><span class="knob k2"></span>
+      </div></div>
+      <button class="reset" type="button">Put the handles back</button>
+    </section>
+  </div>
+</div>
+<script>
+  // The same dragging as the gallery: press near a handle to move that one.
+  const get = (el, k) => parseFloat(el.style.getPropertyValue("--" + k));
+  const set = (el, k, v) => {
+    v = Math.max(0, Math.min(100, v)); el.style.setProperty("--" + k, v + "%");
+    el.classList.toggle("crossed", get(el, "y") < get(el, "x"));
+  };
+  const at = (el, e) => { const r = el.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest("[data-cmp]"); if (!el) return;
+    const p = at(el, e); const k = Math.abs(p - get(el, "x")) < Math.abs(p - get(el, "y")) ? "x" : "y";
+    drag = { el, k }; el.setPointerCapture(e.pointerId); set(el, k, p); e.preventDefault();
+  });
+  document.addEventListener("pointermove", (e) => { if (drag) { set(drag.el, drag.k, at(drag.el, e)); e.preventDefault(); } });
+  document.addEventListener("pointerup", () => (drag = null));
+  document.addEventListener("pointercancel", () => (drag = null));
+  document.querySelectorAll(".reset").forEach((b) => b.addEventListener("click", () => {
+    const el = b.parentElement.querySelector(".cmp"); set(el, "x", 33); set(el, "y", 67);
+  }));
+</script>
+</body>
+</html>
