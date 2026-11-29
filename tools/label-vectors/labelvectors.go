@@ -1,7 +1,8 @@
 // Label Vectors: drag Flexi .fs files (or a folder of them) onto LabelVectors.exe.
 // Each design is saved without its embedded pictures (scans, photos), so only the drawing is left,
 // as an .svg and a vectors-only .fs, in a folder "<folder> - vectors" next to the originals,
-// and the whole lot is packed into "<folder> - vectors.zip" ready to send.
+// and the .svg copies are packed into "<folder> - vectors part N.zip" files of at most 9 MB each,
+// small enough to upload and fetch one at a time.
 // The originals are never changed.
 //
 // Built from Sign Design and Cut's converter (SignConvert): build.sh copies its source, renames its
@@ -11,8 +12,8 @@ package main
 import (
 	"archive/zip"
 	"bufio"
+	"bytes"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -75,11 +76,19 @@ func main() {
 		after += size
 		fmt.Printf("OK (%s)\n", human(size))
 	}
-	zipPath := outDir + ".zip"
-	if err := zipFolder(outDir, zipPath); err != nil {
-		fmt.Println("\nCould not make the zip:", err)
-	} else if st, err := os.Stat(zipPath); err == nil {
-		fmt.Printf("\nDone: %d saved, %d failed. Originals %s, zip %s:\n%s\n", nOK, nFail, human(before), human(st.Size()), zipPath)
+	parts, big, err := zipParts(outDir, outDir+" part", 9<<20)
+	if err != nil {
+		fmt.Println("\nCould not make the zips:", err)
+	}
+	fmt.Printf("\nDone: %d saved, %d failed. Originals %s, vectors %s.\n", nOK, nFail, human(before), human(after))
+	if len(parts) > 0 {
+		fmt.Printf("To send: %d zip file(s), each under 9 MB, next to the folder:\n", len(parts))
+		for _, p := range parts {
+			fmt.Println("  " + filepath.Base(p))
+		}
+	}
+	for _, b := range big {
+		fmt.Println("  (on its own, over 9 MB even without pictures: " + b + ")")
 	}
 	pause()
 }
@@ -99,29 +108,77 @@ func pause() {
 	bufio.NewReader(os.Stdin).ReadString('\n')
 }
 
-func zipFolder(dir, zipPath string) error {
-	zf, err := os.Create(zipPath)
-	if err != nil {
-		return err
+// zipParts packs the .svg files of dir into "<stem> N.zip" files of at most limit bytes each.
+// A drawing that is bigger than limit on its own still gets a zip of its own (listed in big).
+func zipParts(dir, stem string, limit int64) (parts, big []string, err error) {
+	old, _ := filepath.Glob(stem + " *.zip")
+	for _, o := range old {
+		os.Remove(o)
 	}
-	defer zf.Close()
-	zw := zip.NewWriter(zf)
-	defer zw.Close()
-	return filepath.Walk(dir, func(p string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
-			return err
+	type packed struct {
+		name string
+		data []byte
+	}
+	var items []packed
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, e := range entries {
+		if e.IsDir() || !strings.EqualFold(filepath.Ext(e.Name()), ".svg") {
+			continue
 		}
-		rel, _ := filepath.Rel(dir, p)
-		w, err := zw.Create(filepath.ToSlash(rel))
+		raw, err := os.ReadFile(filepath.Join(dir, e.Name()))
 		if err != nil {
-			return err
+			return parts, big, err
 		}
-		f, err := os.Open(p)
+		var buf bytes.Buffer
+		zw := zip.NewWriter(&buf)
+		w, _ := zw.Create(e.Name())
+		w.Write(raw)
+		zw.Close()
+		items = append(items, packed{e.Name(), raw})
+		if int64(buf.Len()) > limit {
+			big = append(big, e.Name())
+		}
+		_ = buf
+	}
+	var cur *zip.Writer
+	var curFile *os.File
+	var curSize int64
+	closeCur := func() {
+		if cur != nil {
+			cur.Close()
+			curFile.Close()
+			cur = nil
+		}
+	}
+	for _, it := range items {
+		var one bytes.Buffer
+		zw := zip.NewWriter(&one)
+		w, _ := zw.Create(it.name)
+		w.Write(it.data)
+		zw.Close()
+		size := int64(one.Len())
+		if cur != nil && curSize+size > limit {
+			closeCur()
+		}
+		if cur == nil {
+			name := fmt.Sprintf("%s %d.zip", stem, len(parts)+1)
+			if curFile, err = os.Create(name); err != nil {
+				return parts, big, err
+			}
+			cur = zip.NewWriter(curFile)
+			curSize = 0
+			parts = append(parts, name)
+		}
+		w, err := cur.Create(it.name)
 		if err != nil {
-			return err
+			return parts, big, err
 		}
-		defer f.Close()
-		_, err = io.Copy(w, f)
-		return err
-	})
+		w.Write(it.data)
+		curSize += size
+	}
+	closeCur()
+	return parts, big, nil
 }
