@@ -32,6 +32,10 @@ inside=np.zeros((h,w),np.uint8)
 if cs and cv2.contourArea(max(cs,key=cv2.contourArea))>0.3*h*w: cv2.drawContours(inside,[max(cs,key=cv2.contourArea)],-1,255,-1); inside=cv2.erode(inside,np.ones((3,3),np.uint8))
 else:
   ys,xs=np.nonzero((a>100)&~pk); cv2.fillPoly(inside,[cv2.convexHull(np.stack([xs,ys],1).astype(np.int32))],255)
+if os.environ.get('CUTWHITE'):   # cut line drawn as a white outline: the label is what lies inside it
+  wl=((D[:,:,:3].min(2)>225)&(a>100)).astype(np.uint8)*255; wl=cv2.morphologyEx(wl,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+  cw,_=cv2.findContours(wl,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); inside=np.zeros((h,w),np.uint8); cv2.drawContours(inside,[max(cw,key=cv2.contourArea)],-1,255,-1)
+  inside=cv2.erode(inside,np.ones((5,5),np.uint8))
 # holes: small closed cut-line rings inside the label stay open
 pkm=pk.astype(np.uint8)*255; hs,_=cv2.findContours(pkm,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE)
 for c in hs:
@@ -44,14 +48,40 @@ for c in hs:
       if 0.4*ww<rr<0.7*ww: cv2.circle(inside,(int(cx),int(cy)),int(rr+1),0,-1)
 for r in filter(None,os.environ.get('CLEAR','').split(';')):   # drawing areas left open (part not in the drawing, e.g. a printed picture)
   x0,y0,x1,y1=map(int,r.split(',')); inside[y0:y1,x0:x1]=0
-W=cv2.warpPerspective(D,HK,(pw*K,ph*K),flags=cv2.INTER_AREA); M=cv2.warpPerspective(inside,HK,(pw*K,ph*K))
+for r in filter(None,os.environ.get('BARE','').split(';')):   # drawing areas shown as bare material (e.g. a window left unprinted)
+  x0,y0,x1,y1=map(int,r.split(',')); D[y0:y1,x0:x1,3]=0
+if os.environ.get('BARECOLOR'):   # this color in the file stands for the bare material (b,g,r)
+  bc=np.array(list(map(int,os.environ['BARECOLOR'].split(','))));  D[(np.abs(D[:,:,:3].astype(int)-bc).sum(2)<60),3]=0
+if os.environ.get('TPS'):   # bent label: smooth bend through all the point pairs (thin plate), photo px -> drawing px
+  from scipy.interpolate import RBFInterpolator
+  rb=RBFInterpolator(dst.astype(np.float64)*K,src.astype(np.float64),kernel='thin_plate_spline',smoothing=float(os.environ.get('TPS')) if os.environ.get('TPS')!='1' else 0)
+  gy,gx=np.mgrid[0:ph*K:8,0:pw*K:8]; pts=np.stack([gx.ravel(),gy.ravel()],1).astype(np.float64)
+  mp=rb(pts).astype(np.float32).reshape(gy.shape+(2,))
+  mp=cv2.resize(mp,(pw*K,ph*K),interpolation=cv2.INTER_LINEAR)
+  W=cv2.remap(D,mp[...,0],mp[...,1],cv2.INTER_LINEAR,borderValue=(0,0,0,0)); M=cv2.remap(inside,mp[...,0],mp[...,1],cv2.INTER_NEAREST,borderValue=0)
+else:
+  W=cv2.warpPerspective(D,HK,(pw*K,ph*K),flags=cv2.INTER_AREA); M=cv2.warpPerspective(inside,HK,(pw*K,ph*K))
+if os.environ.get('FLOW'):   # fine-tune a bent label: smooth local shift of the drawing onto the photo's own lines (optical flow)
+  wa=W[:,:,3:]/255.0; wg=cv2.cvtColor((W[:,:,:3]*wa+255*(1-wa)).astype(np.uint8),cv2.COLOR_BGR2GRAY)
+  pg=cv2.resize(cv2.cvtColor(cv2.imread(base),cv2.COLOR_BGR2GRAY),(pw*K,ph*K),interpolation=cv2.INTER_CUBIC)
+  pg=cv2.createCLAHE(3.0,(8,8)).apply(pg); wg=cv2.createCLAHE(3.0,(8,8)).apply(wg)
+  fl=cv2.calcOpticalFlowFarneback(pg,wg,None,0.5,4,int(os.environ.get('FLOW')),5,7,1.5,0)
+  sg=float(os.environ.get('FLOWS','25')); fl[...,0]=cv2.GaussianBlur(fl[...,0],(0,0),sg); fl[...,1]=cv2.GaussianBlur(fl[...,1],(0,0),sg)
+  print('flow max',np.abs(fl).max())
+  yy,xx=np.mgrid[0:ph*K,0:pw*K].astype(np.float32); mx_=xx+fl[...,0]; my_=yy+fl[...,1]
+  W=cv2.remap(W,mx_,my_,cv2.INTER_LINEAR,borderValue=(0,0,0,0)); M=cv2.remap(M,mx_,my_,cv2.INTER_NEAREST,borderValue=0)
 base_c={'white':(255,255,255),'silver':(200,200,198),'gold':(70,165,205),'yellow':(25,215,250)}[mat]
 S=np.full((ph*K,pw*K,3),base_c,np.float32)
 al=W[:,:,3:]/255.0; Dc=W[:,:,:3].astype(np.float32)
-if mat not in ('white',):
+if mat not in ('white',) and not os.environ.get('KEEPWHITE'):
   mn=Dc.min(2); mx=Dc.max(2); al=al*(1-(np.clip((mn-200)/40,0,1)*(mx-mn<25))[...,None])
 rgb=(Dc*al+S*(1-al)).astype(np.uint8); out=cv2.cvtColor(rgb,cv2.COLOR_BGR2BGRA); out[:,:,3]=M
 bb,gg,rr=[out[:,:,k].astype(int) for k in range(3)]; out[:,:,3][cv2.dilate(((rr>150)&(gg<110)&(bb>80)&(bb>0.4*rr)).astype(np.uint8),np.ones((3,3),np.uint8))>0]=0
+if os.environ.get('INKONLY'):   # stencil / paint: only the drawing's ink shows, in this color (b,g,r); the rest stays clear
+  ink=(255-cv2.cvtColor(W[:,:,:3],cv2.COLOR_BGR2GRAY)).astype(np.float32)*(W[:,:,3]/255.0)
+  out=np.zeros_like(out); out[:,:,:3]=tuple(map(int,os.environ['INKONLY'].split(','))); out[:,:,3]=np.clip(ink,0,255).astype(np.uint8)
+if os.environ.get('ALPHAMASK'): out[:,:,3]=np.minimum(out[:,:,3],W[:,:,3])   # cut-out letters: only the drawing itself shows
+if os.environ.get('ERODE'): out[:,:,3]=cv2.erode(out[:,:,3],np.ones((int(os.environ['ERODE']),)*2,np.uint8))   # pull the edge in off a faint cut line
 cv2.imwrite(V+f'over4/{j}.png',out)
 Pi=Image.open(base).convert('RGBA'); Oi=Image.open(V+f'over4/{j}.png').convert('RGBA').resize(Pi.size,Image.LANCZOS); w2,h2=Pi.size
 A=Pi.copy(); A.alpha_composite(Oi.crop((w2//2,0,w2,h2)),(w2//2,0))

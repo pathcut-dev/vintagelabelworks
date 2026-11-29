@@ -17,3 +17,4 @@ for a in sys.argv[2:]:
         site=site.replace('const OLDON = new Set([',f'const OLDON = new Set(["{j}", ',1)
     print(j,out,on,'old' if old else '')
 open(R+'assets/js/data.js','w').write(js); open(R+'assets/js/site.js','w').write(site)
+# overlays: python3 publish.py NN --multi JOB piece:onphoto[:old] ... (pieces = over4/<piece>.png; print flag set unless :old)
