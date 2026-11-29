@@ -40,13 +40,17 @@ foreach ($f in $cuts) {
   try {
     $dir = Join-Path $work $f.Directory.Name; New-Item -ItemType Directory $dir -Force | Out-Null
     $dest = Join-Path $dir $f.Name
-    $in = [IO.File]::OpenRead($f.FullName)
-    $gz = New-Object IO.Compression.GZipStream($in, [IO.Compression.CompressionMode]::Decompress)
-    $rd = New-Object IO.StreamReader($gz, [Text.Encoding]::UTF8); $text = $rd.ReadToEnd(); $rd.Close()
+    $raw = [IO.File]::ReadAllBytes($f.FullName)
+    $zipped = $raw.Length -gt 2 -and $raw[0] -eq 0x1F -and $raw[1] -eq 0x8B
+    if ($zipped) {
+      $gz = New-Object IO.Compression.GZipStream((New-Object IO.MemoryStream(,$raw)), [IO.Compression.CompressionMode]::Decompress)
+      $rd = New-Object IO.StreamReader($gz, [Text.Encoding]::UTF8); $text = $rd.ReadToEnd(); $rd.Close()
+    } else { $text = [Text.Encoding]::UTF8.GetString($raw) }
     $text = [Regex]::Replace($text, 'href="data:image/[^"]*"', 'href=""')
+    $b = (New-Object Text.UTF8Encoding($false)).GetBytes($text)
     $out = [IO.File]::Create($dest)
     $gz2 = New-Object IO.Compression.GZipStream($out, [IO.Compression.CompressionLevel]::Optimal)
-    $b = [Text.Encoding]::UTF8.GetBytes($text); $gz2.Write($b, 0, $b.Length); $gz2.Close()
+    $gz2.Write($b, 0, $b.Length); $gz2.Close()
   } catch { Copy-Item -LiteralPath $f.FullName -Destination $dir -Force }
 }
 # pack into zips under 24 MB each
