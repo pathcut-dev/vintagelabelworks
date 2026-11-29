@@ -3,7 +3,7 @@ import sys,re,json
 from PIL import Image,ImageDraw
 j=sys.argv[1]; R='../../'
 l=[x for x in open(R+'assets/js/data.js') if f'"id": "{j}"' in x][0]
-fs=[f for f in re.findall(r'images/work/[\w.-]+',l) if not f.endswith('.webp')]
+fs=[f for f in re.findall(r'images/work/[\w./-]+',l) if not f.endswith('.webp') and not '/sl/' in f]
 ims=[]
 for f in fs:
     im=Image.open(R+f).convert('RGB'); t=f'{f.split("/")[-1]} {im.size}'; im.thumbnail((420,420)); ims.append((t,im))

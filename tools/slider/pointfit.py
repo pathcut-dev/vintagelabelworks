@@ -36,6 +36,7 @@ if os.environ.get('CUTWHITE'):   # cut line drawn as a white outline: the label 
   wl=((D[:,:,:3].min(2)>225)&(a>100)).astype(np.uint8)*255; wl=cv2.morphologyEx(wl,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
   cw,_=cv2.findContours(wl,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); inside=np.zeros((h,w),np.uint8); cv2.drawContours(inside,[max(cw,key=cv2.contourArea)],-1,255,-1)
   inside=cv2.erode(inside,np.ones((5,5),np.uint8))
+if os.environ.get('ALPHAINSIDE'): inside=(a>128).astype(np.uint8)*255   # the drawing's own alpha is the label outline
 # holes: small closed cut-line rings inside the label stay open
 pkm=pk.astype(np.uint8)*255; hs,_=cv2.findContours(pkm,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE)
 for c in hs:
