@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
 </head>
 <body data-page="contact">
 
@@ -18,19 +18,15 @@
   <h1>Ask about a label</h1>
   <p class="lead">Have a question about a label or a restoration? Send a message, with photos if you have them, even of a label that's barely readable. I'll reply by email.</p>
 
-  <div class="contact" style="margin-top:28px">
+  <div class="contact one" style="margin-top:28px">
     <form id="form" method="POST" enctype="multipart/form-data">
       <div class="row">
         <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
         <div><label for="email">Your email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
       </div>
-      <div class="row">
-        <div><label for="machine">Machine <span class="opt">(make, model, year)</span></label><input id="machine" name="machine" placeholder="e.g. Craftsman 397.19340 grinder"></div>
-        <div><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-      </div>
       <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="Your question, the label's size and colors, anything else"></textarea></div>
       <div>
-        <label for="photos">Photos <span class="opt">(up to 5)</span></label>
+        <label for="photos">Photos <span class="opt">(optional, up to 5)</span></label>
         <input id="photos" name="attachment" type="file" accept="image/*" multiple>
         <p class="hint" id="photo-hint">Straight-on photos in daylight work best. Photos are shrunk before sending.</p>
       </div>
@@ -42,21 +38,12 @@
       <div><button class="btn red" type="submit" id="send">Send message</button></div>
     </form>
 
-    <aside class="side">
-      <h3>If it's about a label</h3>
-      <ul>
-        <li>A photo of the whole label, straight on</li>
-        <li>Close-ups of small text or numbers</li>
-        <li>The label's width and height, or a ruler in the photo</li>
-      </ul>
-      <p style="margin:14px 0 0;color:var(--ink-2);font-size:.92rem">I don't make VIN plates, serial number or certification tags.</p>
-    </aside>
   </div>
 </div>
 
-<script src="assets/js/config.js?v=10"></script>
-<script src="assets/js/data.js?v=10"></script>
-<script src="assets/js/site.js?v=10"></script>
+<script src="assets/js/config.js?v=11"></script>
+<script src="assets/js/data.js?v=11"></script>
+<script src="assets/js/site.js?v=11"></script>
 <script>
   const form = document.getElementById("form"), msg = document.getElementById("msg"), photos = document.getElementById("photos");
   const to = SITE.formId || SITE.email;

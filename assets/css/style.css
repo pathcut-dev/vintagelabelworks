@@ -169,3 +169,5 @@ input[type=file] { padding: 9px; background: var(--paper-2); }
 .lightbox .cmpbox { aspect-ratio: auto; height: min(72vh, 760px); background: #111; border-radius: 6px; }
 @media (max-width: 700px) { .lightbox .cmpbox { height: 60vh; } }
 .lightbox figure.compare figcaption { font: 600 .8rem var(--head); letter-spacing: .14em; text-transform: uppercase; margin-top: 8px; }
+
+.contact.one { grid-template-columns: minmax(0, 680px); }
