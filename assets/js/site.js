@@ -31,9 +31,9 @@
   const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "New", g.more[0], ""] : null);
   // A job with a slider shows its after photo among the extra photos instead.
   // Several labels in one photo: each has its own slider ("overlays"); one label: "overlay" over the before photo.
-  const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn }] : []);
+  const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn && g.overlayOn !== g.after }] : []);
   const hasSlider = (g) => slidesOf(g).length > 0;
-  const restOf = (g) => (hasSlider(g) ? [...(g.overlayOn ? [] : [g.after]), ...(g.overlays ? [g.before] : []), ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
+  const restOf = (g) => (hasSlider(g) ? [...(g.overlayOn ? (g.overlayOn === g.after ? [g.before] : []) : [g.after]), ...(g.overlays ? [g.before] : []), ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
   const slider = (g, lazy, sl = slidesOf(g)[0]) => `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
     <img src="${esc(sl.on)}" alt="${esc(g.title)} - ${sl.print ? "the print" : "old label"}"${lazy ? ' loading="lazy"' : ""} draggable="false">
