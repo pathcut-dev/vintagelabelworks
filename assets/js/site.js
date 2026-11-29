@@ -69,10 +69,10 @@
   // Dragging a slider (on a tile or in the big view). A tap without dragging is left as a click (opens the job).
   let drag = null;
   const getV = (el, k) => parseFloat(el.style.getPropertyValue("--" + k));
-  // three layers (old, drawing, print): two handles, --x (drawing shows right of it) and --y (print shows right of it, on top); they can pass each other
+  // three layers (old, drawing, print): two handles, --x and --y; they can pass each other: old left of both, drawing between, print right of both
   const setX = (el, x, k = el.dataset.three ? el.dataset.k || "y" : "x") => {
     x = Math.max(0, Math.min(100, x));
-    el.style.setProperty("--" + k, x + "%"); el.setAttribute("aria-valuenow", Math.round(x)); if (el.dataset.three) el.classList.toggle("crossed", getV(el, "y") < getV(el, "x"));
+    el.style.setProperty("--" + k, x + "%"); el.setAttribute("aria-valuenow", Math.round(x));
   };
   const xAt = (el, e) => { const r = el.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
   document.addEventListener("pointerdown", (e) => {
