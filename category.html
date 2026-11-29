@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="category">
 
@@ -26,11 +26,11 @@
   </div>
 </div>
 
-<script src="assets/js/config.js?v=3"></script>
-<script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/site.js?v=4"></script>
 <script>
-  const { esc, shots, open } = VLW;
+  const { esc, shots, open, fitAll } = VLW;
   const id = new URLSearchParams(location.search).get("c");
   const jobId = new URLSearchParams(location.search).get("job");
   const owner = GALLERY.find((g) => g.id === jobId);
@@ -40,8 +40,10 @@
   document.getElementById("name").textContent = cat.name;
   document.getElementById("sub").textContent = `${list.length} restoration${list.length === 1 ? "" : "s"}. Click any one for the full story.`;
   const box = document.getElementById("pairs");
-  box.innerHTML = list.map((g, i) => `<button class="pair" data-i="${i}">${shots(g)}<div class="cap"><h3>${esc(g.title)}</h3></div></button>`).join("");
+  box.innerHTML = list.map((g, i) => `<div class="pair" role="button" tabindex="0" data-i="${i}">${shots(g)}<div class="cap"><h3>${esc(g.title)}</h3></div></div>`).join("");
+  fitAll();
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) open(list[b.dataset.i]); });
+  box.addEventListener("keydown", (e) => { const b = e.target.closest("[data-i]"); if (b && e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(list[b.dataset.i]); } });
   // A shared link (?job=p024) opens that job straight away.
   const job = GALLERY.find((g) => g.id === new URLSearchParams(location.search).get("job"));
   if (job) open(job);

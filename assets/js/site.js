@@ -29,16 +29,62 @@
   // Big view: new and original side by side, with the story and a "ask about this" button.
   // A job with no "before" but more photos shows its first extra photo next to the new label.
   const pairOf = (g) => (g.before ? [g.before, "Before", g.after, "After"] : g.more && g.more.length ? [g.after, "New", g.more[0], ""] : null);
-  const restOf = (g) => (g.more || []).slice(g.before ? 0 : 1);
+  // A job with a slider shows its after photo among the extra photos instead.
+  const hasSlider = (g) => !!(g.overlay && g.before);
+  const restOf = (g) => (hasSlider(g) ? [g.after, ...(g.more || [])] : (g.more || []).slice(g.before ? 0 : 1));
+  // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
+  const slider = (g, lazy) => `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
+    <img src="${esc(g.before)}" alt="${esc(g.title)} - old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <img class="ov" src="${esc(g.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <span class="tag l">Old</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
+  // The slider takes the old photo's shape, as big as fits its box, so the handle always runs across the label.
+  function fit(el) {
+    const img = el.querySelector("img"); if (!img || !img.naturalWidth) return;
+    const box = el.parentElement.getBoundingClientRect(); if (!box.width || !box.height) return;
+    const ar = img.naturalWidth / img.naturalHeight; let w = box.width, h = w / ar;
+    if (h > box.height) { h = box.height; w = h * ar; }
+    el.style.width = w + "px"; el.style.height = h + "px";
+  }
+  const fitAll = () => document.querySelectorAll(".cmp").forEach(fit);
+  document.addEventListener("load", (e) => { const el = e.target.closest && e.target.closest(".cmp"); if (el) fit(el); }, true);
+  window.addEventListener("resize", fitAll);
   function shots(g) {
     const rest = restOf(g);
     const extra = rest.length ? `<span class="more-badge">+${rest.length} photo${rest.length > 1 ? "s" : ""}</span>` : "";
+    if (hasSlider(g)) return extra + slider(g, true);
     const p = pairOf(g);
     const shot = (src, cap, isNew) => `<div class="shot${isNew ? " new" : ""}"><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}" loading="lazy">${cap ? `<span>${cap}</span>` : ""}</div>`;
     return extra + (p
       ? `<div class="shots">${shot(p[0], p[1], !g.before)}${shot(p[2], p[3], !!g.before)}</div>`
       : `<div class="shots one">${shot(g.after, "New", true)}</div>`);
   }
+
+  // Dragging a slider (on a tile or in the big view). A tap without dragging is left as a click (opens the job).
+  let drag = null;
+  const setX = (el, x) => { x = Math.max(0, Math.min(100, x)); el.style.setProperty("--x", x + "%"); el.setAttribute("aria-valuenow", Math.round(x)); };
+  const xAt = (el, e) => { const r = el.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+  document.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest("[data-cmp]");
+    if (!el || e.button > 0) return;
+    drag = { el, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId };
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved && Math.abs(e.clientX - drag.x0) > 5 && Math.abs(e.clientX - drag.x0) > Math.abs(e.clientY - drag.y0)) {
+      drag.moved = true; try { drag.el.setPointerCapture(e.pointerId); } catch {}
+    }
+    if (drag.moved) { setX(drag.el, xAt(drag.el, e)); e.preventDefault(); }
+  });
+  const end = () => { if (drag && drag.moved) drag.el.dataset.dragged = "1"; drag = null; };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", () => (drag = null));
+  // a click straight after a drag is not a tap: swallow it
+  document.addEventListener("click", (e) => { const el = e.target.closest("[data-cmp]"); if (el && el.dataset.dragged) { delete el.dataset.dragged; e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener("keydown", (e) => {
+    const el = e.target.closest && e.target.closest("[data-cmp]");
+    if (!el || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    setX(el, parseFloat(el.style.getPropertyValue("--x")) + (e.key === "ArrowLeft" ? -5 : 5)); e.preventDefault(); e.stopPropagation();
+  });
+
   let lb;
   function open(g) {
     if (!lb) {
@@ -55,16 +101,16 @@
     }
     const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
     const p = pairOf(g), rest = restOf(g);
-    lb.querySelector(".inner").innerHTML = `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>
+    const top = hasSlider(g)
+      ? `<figure class="compare">${slider(g, false)}<figcaption>The old label and the drawing: drag the handle to compare</figcaption></figure>`
+      : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
+    lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
-      ${g.overlay && g.before ? `<figure class="compare"><div class="cmp" style="--x:50%"><img src="${esc(g.before)}" alt="${esc(g.title)} - old label"><img class="ov" src="${esc(g.overlay)}" alt="${esc(g.title)} - the drawing on the old label"><input type="range" min="0" max="100" value="50" aria-label="Slide between the old label and the drawing"></div><figcaption>The drawing on the old label: drag to compare</figcaption></figure>` : ""}
       ${g.drawing ? `<figure class="drawing"><img src="${esc(g.drawing)}" alt="${esc(g.title)} - the drawing" loading="lazy"><figcaption>The drawing</figcaption></figure>` : ""}
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
       ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
-    const cmp = lb.querySelector(".cmp");
-    if (cmp) cmp.querySelector("input").addEventListener("input", (e) => cmp.style.setProperty("--x", e.target.value + "%"));
-    lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0;
+    lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0; fitAll();
     const u = new URL(location.href); u.searchParams.set("job", g.id); history.replaceState(null, "", u);
     lb.querySelector(".x").focus();
   }
@@ -73,5 +119,5 @@
     lb.classList.remove("open"); document.body.style.overflow = "";
     const u = new URL(location.href); u.searchParams.delete("job"); history.replaceState(null, "", u);
   }
-  window.VLW = { esc, shots, open };
+  window.VLW = { esc, shots, open, fitAll };
 })();
