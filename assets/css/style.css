@@ -167,6 +167,7 @@ input[type=file] { padding: 9px; background: var(--paper-2); }
 .cmp img.ov2 { clip-path: inset(0 0 0 var(--y)); }
 .cmp.three::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--y); width: 3px; margin-left: -1.5px; background: var(--brass); box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; z-index: 1; }
 .cmp .knob.k2 { left: var(--y); }
+.cmp.crossed .tag.m { display: none; }
 .cmp .tag.m { left: calc((var(--x) + var(--y)) / 2); transform: translateX(-50%); background: var(--red); color: #fff; }
 .cmp .tag.r.p { background: rgba(27,26,23,.85); color: var(--paper); }
 
