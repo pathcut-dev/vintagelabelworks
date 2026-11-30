@@ -35,15 +35,16 @@
   const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn && g.overlayOn !== g.after && !OLDON.has(g.id) }] : []);
   const hasSlider = (g) => slidesOf(g).length > 0;
   const restOf = (g) => { if (!hasSlider(g)) return (g.more || []).slice(g.before ? 0 : 1); const on = new Set(slidesOf(g).map((s) => s.on)); return [...[g.after, g.before].filter((x) => x && !on.has(x)), ...(g.more || []).filter((x) => !on.has(x))]; };
+  // A slide may name its two tags ("left", "right") and its caption, e.g. a drawing under the finished label (p039).
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
   const slider = (g, lazy, sl = slidesOf(g)[0]) => sl.print3 ? `<div class="cmpbox"><div class="cmp three${sl.stack ? " stack" : ""}" data-cmp data-three="1" role="slider" tabindex="0" aria-label="Drag either handle to compare the old label, the drawing and the finished label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" style="--x:33%;--y:67%">
     <img src="${esc(sl.on)}" alt="${esc(g.title)} - old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov2" src="${esc(sl.print3)}" alt="${esc(g.title)} - the finished label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <span class="tag l">Old</span><span class="tag m">Drawing</span><span class="tag r p">Printed</span><span class="knob" aria-hidden="true"></span><span class="knob k2" aria-hidden="true"></span></div></div>` : `<div class="cmpbox"><div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the old label with the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
-    <img src="${esc(sl.on)}" alt="${esc(g.title)} - ${sl.print ? "the print" : "old label"}"${lazy ? ' loading="lazy"' : ""} draggable="false">
-    <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
-    <span class="tag l">${sl.print ? "Printed" : "Old"}</span><span class="tag r">Drawing</span><span class="knob" aria-hidden="true"></span></div></div>`;
+    <img src="${esc(sl.on)}" alt="${esc(g.title)} - ${esc((sl.left || (sl.print ? "the print" : "old label")).toLowerCase())}"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - ${esc((sl.right || "the drawing on the old label").toLowerCase())}"${lazy ? ' loading="lazy"' : ""} draggable="false">
+    <span class="tag l">${esc(sl.left || (sl.print ? "Printed" : "Old"))}</span><span class="tag r">${esc(sl.right || "Drawing")}</span><span class="knob" aria-hidden="true"></span></div></div>`;
   // The slider takes the old photo's shape, as big as fits its box, so the handle always runs across the label.
   function fit(el) {
     const img = el.querySelector("img"); if (!img || !img.naturalWidth) return;
@@ -120,7 +121,7 @@
     const fig = (src, cap) => `<figure><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + cap.toLowerCase() : ""}">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
     const p = pairOf(g), rest = restOf(g);
     const top = hasSlider(g)
-      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${sl.print3 ? "The old label, the drawing and the finished label: drag either handle to compare" : `${g.levels ? (sl.print ? "Step 2 - the drawing and the finished label" : "Step 1 - the old label and the drawing") : `${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing`}: drag the handle to compare`}</figcaption></figure>`).join("")
+      ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${sl.print3 ? "The old label, the drawing and the finished label: drag either handle to compare" : sl.caption ? esc(sl.caption) : `${g.levels ? (sl.print ? "Step 2 - the drawing and the finished label" : "Step 1 - the old label and the drawing") : `${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing`}: drag the handle to compare`}</figcaption></figure>`).join("")
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
     lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
