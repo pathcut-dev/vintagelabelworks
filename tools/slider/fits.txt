@@ -58,3 +58,4 @@ p114 1 Dec: 3-layer on p114-old (straight fit from hand points), print layer fro
 p141 1 Dec: on p141-old (owner asked), straight fit (simfit), print from p141-new
 p174 1 Dec: on white, not clear: drawing layer solid white inside the label edge; 'on clear' note removed from drawing; print layer placed by hand points (steep photo)
 p058 1 Dec: white G filled (shape from the print photo; in the file the G is a knockout that rendered black)
+p062 second slider: warning label on owner scan (Estwing picture 2), drawing from 'Warning Nail Hammers' sdcut, print from p062-5
