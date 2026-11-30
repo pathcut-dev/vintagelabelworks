@@ -153,7 +153,7 @@ input[type=file] { padding: 9px; background: var(--paper-2); }
 
 /* slider: the old label, with the drawing over its right-hand part; on tiles and in the big view */
 .cmpbox { position: relative; aspect-ratio: 2 / 1; display: flex; align-items: center; justify-content: center; background: var(--photo); overflow: hidden; }
-.cmp { position: relative; width: 100%; height: 100%; flex: none; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.cmp { position: relative; width: 100%; height: 100%; flex: none; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .cmp img.ov { clip-path: inset(0 0 0 var(--x)); }
 .cmp::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--brass); box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }

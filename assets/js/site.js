@@ -75,14 +75,19 @@
     el.style.setProperty("--" + k, x + "%"); el.setAttribute("aria-valuenow", Math.round(x)); if (el.dataset.three) el.classList.toggle("crossed", getV(el, "y") < getV(el, "x"));
   };
   const xAt = (el, e) => { const r = el.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+  // two fingers on the picture = pinch to zoom, not a drag
+  const touches = new Set();
+  document.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") touches.add(e.pointerId); if (touches.size > 1) drag = null; }, true);
+  const lift = (e) => touches.delete(e.pointerId);
+  document.addEventListener("pointerup", lift, true); document.addEventListener("pointercancel", lift, true);
   document.addEventListener("pointerdown", (e) => {
     const el = e.target.closest("[data-cmp]");
-    if (!el || e.button > 0) return;
+    if (!el || e.button > 0 || touches.size > 1) return;
     drag = { el, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId };
     if (el.dataset.three) { const p = xAt(el, e), ax = getV(el, "x"), ay = getV(el, "y"); el.dataset.k = Math.abs(p - ax) < Math.abs(p - ay) ? "x" : "y"; }
   });
   document.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag || e.pointerId !== drag.id || touches.size > 1) { if (touches.size > 1) drag = null; return; }
     if (!drag.moved && Math.abs(e.clientX - drag.x0) > 5 && Math.abs(e.clientX - drag.x0) > Math.abs(e.clientY - drag.y0)) {
       drag.moved = true; try { drag.el.setPointerCapture(e.pointerId); } catch {}
     }
