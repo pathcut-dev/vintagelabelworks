@@ -1,4 +1,5 @@
 # pointfit.py JOB BASE MAT "dx,dy>px,py;..."  (3 pairs: affine; 4: perspective) drawing px -> photo px. Mask = inside cut line.
+# CUTMIN=0.1: accept a cut line enclosing less of the drawing's box (curved labels; default 0.3)
 import cv2,numpy as np,sys,os
 from PIL import Image
 V='/home/user/vintagelabelworks/tools/slider/'
@@ -28,11 +29,16 @@ import json as _js; _js.dump(np.asarray(H).tolist(),open(V+f'over4/{j}.H.json','
 HK=np.diag([K,K,1.0])@H
 b,g,r=[D[:,:,i].astype(int) for i in range(3)]; pk=(r>150)&(g<110)&(b>80)&(b>0.4*r)&(a>40)
 if os.environ.get('PINKLOOSE'): pk=pk|((r>200)&(g<40)&(b>35)&(a>40))   # thin cut line over red ink, blended
-cs,_=cv2.findContours(cv2.morphologyEx(pk.astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+_ck=int(os.environ.get('CUTCLOSE','7'))   # bigger closes gaps in a broken cut line
+cs,_=cv2.findContours(cv2.morphologyEx(pk.astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((_ck,_ck),np.uint8)),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
 inside=np.zeros((h,w),np.uint8)
-if cs and cv2.contourArea(max(cs,key=cv2.contourArea))>0.3*h*w: cv2.drawContours(inside,[max(cs,key=cv2.contourArea)],-1,255,-1); inside=cv2.erode(inside,np.ones((3,3),np.uint8))
+if cs and cv2.contourArea(max(cs,key=cv2.contourArea))>float(os.environ.get('CUTMIN','0.3'))*h*w: cv2.drawContours(inside,[max(cs,key=cv2.contourArea)],-1,255,-1); inside=cv2.erode(inside,np.ones((3,3),np.uint8))
 else:
   ys,xs=np.nonzero((a>100)&~pk); cv2.fillPoly(inside,[cv2.convexHull(np.stack([xs,ys],1).astype(np.int32))],255)
+if os.environ.get('RIMFROMRED'):   # cut line too broken to trace: the label is the red ink grown outward by N drawing px (its bare rim)
+  _red=((r-g>100)&(b<90)&(a>200)).astype(np.uint8)*255; _red=cv2.morphologyEx(_red,cv2.MORPH_CLOSE,np.ones((31,31),np.uint8))
+  _cs,_=cv2.findContours(_red,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); inside=np.zeros((h,w),np.uint8); cv2.drawContours(inside,[max(_cs,key=cv2.contourArea)],-1,255,-1)
+  _n=int(os.environ['RIMFROMRED']); inside=cv2.dilate(inside,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*_n+1,2*_n+1)))
 if os.environ.get('CUTWHITE'):   # cut line drawn as a white outline: the label is what lies inside it
   wl=((D[:,:,:3].min(2)>225)&(a>100)).astype(np.uint8)*255; wl=cv2.morphologyEx(wl,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
   cw,_=cv2.findContours(wl,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); inside=np.zeros((h,w),np.uint8); cv2.drawContours(inside,[max(cw,key=cv2.contourArea)],-1,255,-1)
