@@ -98,7 +98,7 @@
     const k = el.dataset.three ? el.dataset.k || "y" : "x"; setX(el, getV(el, k) + (e.key === "ArrowLeft" ? -5 : 5), k); e.preventDefault(); e.stopPropagation();
   });
 
-  let lb;
+  let lb, savedY = 0;
   function open(g) {
     if (!lb) {
       lb = document.createElement("div");
@@ -123,13 +123,14 @@
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
       ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
-    lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0; fitAll();
+    savedY = window.scrollY; lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0; fitAll();
     const u = new URL(location.href); u.searchParams.set("job", g.id); history.replaceState(null, "", u);
-    lb.querySelector(".x").focus();
+    lb.querySelector(".x").focus({ preventScroll: true });
   }
   function close() {
     if (!lb) return;
     lb.classList.remove("open"); document.body.style.overflow = "";
+    window.scrollTo(0, savedY); // iPhone Safari jumps to the top when the page is unlocked: put it back where it was
     const u = new URL(location.href); u.searchParams.delete("job"); history.replaceState(null, "", u);
   }
   window.VLW = { esc, shots, open, fitAll };
