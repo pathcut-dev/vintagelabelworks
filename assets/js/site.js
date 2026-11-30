@@ -124,7 +124,7 @@
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
     lb.querySelector(".inner").innerHTML = `${top}
       ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
-      ${g.drawing ? `<figure class="drawing"><img src="${esc(g.drawing)}" alt="${esc(g.title)} - the drawing" loading="lazy"><figcaption>The drawing</figcaption></figure>` : ""}
+      ${(g.drawings || (g.drawing ? [g.drawing] : [])).map((d, i, all) => `<figure class="drawing"><img src="${esc(d)}" alt="${esc(g.title)} - the drawing${all.length > 1 ? " " + (i + 1) : ""}" loading="lazy"><figcaption>The drawing${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""}</figcaption></figure>`).join("")}
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
       ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
