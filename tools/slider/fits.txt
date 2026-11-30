@@ -62,3 +62,4 @@ p062 second slider: warning label on owner scan (Estwing picture 2), drawing fro
 p057 1 Dec: laser -> inverted drawing; old = plate picture in the manual (p057-2 crop sl/p057o.jpg), similarity fit; print layer from p057-new
 30 Nov p199: 4 sliders on straightened old crops (sl/p199{a-d}o), 4 drawings (drawings[]), combined drawing removed. p167 split: p167 motor (on p167-old) + p167b buffer plate (on p167-3). overlay45/pr45
 30 Nov p118 split into 2 sliders on one page: p118a straight depth scale on p118-2 (print by red bbox), p118b arc on p118-3 (RIMFROMRED=15, cut line too broken); holes opened at the drawing's dots. overlay46/pr46. pointfit: CUTMIN, CUTCLOSE, RIMFROMRED
+30 Nov p152: drawing 'new metal cm label - CRAFTSMAN TYPE CNBK8', blue stamp guide text removed; simauto silver + fitH print. overlay47/pr47
