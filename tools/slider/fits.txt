@@ -64,3 +64,4 @@ p057 1 Dec: laser -> inverted drawing; old = plate picture in the manual (p057-2
 30 Nov p118 split into 2 sliders on one page: p118a straight depth scale on p118-2 (print by red bbox), p118b arc on p118-3 (RIMFROMRED=15, cut line too broken); holes opened at the drawing's dots. overlay46/pr46. pointfit: CUTMIN, CUTCLOSE, RIMFROMRED
 30 Nov p152: drawing 'new metal cm label - CRAFTSMAN TYPE CNBK8', blue stamp guide text removed; simauto silver + fitH print. overlay47/pr47
 30 Nov p152: old turned straight (-2.0 deg, padded, sl/p152o.jpg), overlay48/pr48
+30 Nov p036: drawing inverted (laser), red stamp text removed, 4 holes; old p036-2 turned straight (-2.6 deg) sl/p036o; overlay49/pr49
