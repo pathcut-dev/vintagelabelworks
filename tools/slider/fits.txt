@@ -46,3 +46,4 @@ p070a-e: three layers (stack). old: ID on Jeep2 picture 4 crop (50,15,1130,575) 
 p137 drawing: new metal cm label - CRAFTSMAN SEARS ROEBUCK AND CO.sdcut; holes r18; REFINE FLOW=15 FLOWS=12 FLOWEDGE=20 on p137-old; print layer fitH. p148 switch hole r=0.66*yellow disc
 review 30 Nov: refine_ov.py (ECC straight 'S' / +flow 'B') on 23 low-scoring sliders -> overlay24: S p065 p033 p055 p075 p126 p134 p032 p081 p110 p029 p079; B p068 p050 p082a p003 p011 p104 p140 p161 p185 p009 p012 p174. Not helped: p085 p048.1
 30 Nov owner: 'rather it look good than perfectly aligned' -> no FLOW bending: p137, p070b-d, and the 12 review 'B' picks now straight (ECC only)
+30 Nov: print3 (Delta style) added to 89 sliders via auto_print3.py (SIFT+ECC, straight), files *-pr26.webp
