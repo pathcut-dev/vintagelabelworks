@@ -40,7 +40,7 @@ if os.environ.get('CUTWHITE'):   # cut line drawn as a white outline: the label 
 if os.environ.get('ALPHAINSIDE'): inside=(a>128).astype(np.uint8)*255   # the drawing's own alpha is the label outline
 # holes: small closed cut-line rings inside the label stay open
 pkm=pk.astype(np.uint8)*255; hs,_=cv2.findContours(pkm,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE)
-for c in hs:
+for c in (hs if not os.environ.get('NOHOLES') else []):
   ar=cv2.contourArea(c); pe=cv2.arcLength(c,True)
   if 200<ar<0.05*h*w and 4*np.pi*ar/(pe*pe+1e-6)>0.7: cv2.drawContours(inside,[c],-1,0,-1); cv2.drawContours(inside,[c],-1,0,3)
   elif os.environ.get('ARCHOLES') and len(c)>20:   # hole line only partly visible: fit a circle to the arc
