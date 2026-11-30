@@ -55,3 +55,4 @@ p186 split 30 Nov: p186 Check and Adjust (3-layer, simauto), p186b LB1119 French
 1 Dec: p105 full drawing (Rockwell Motor - ROCKWELL DELTA POWER TOOL DIVISION; old drawing lacked top text), p117 drawing (Delta Milwaukee Metal Labels - MILWAUKEE THE DELTA MFG) on owner scan picture 5, p043 inverted (laser) + print layer
 p108 split 1 Dec: badge/data plate/connections, owner scans (Cincinatti Electric Tool pictures 1-3) as old layers, drawings from that folder
 p114 1 Dec: 3-layer on p114-old (straight fit from hand points), print layer from p114-6 (full label)
+p141 1 Dec: on p141-old (owner asked), straight fit (simfit), print from p141-new
