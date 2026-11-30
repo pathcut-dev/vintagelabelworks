@@ -32,3 +32,5 @@ Not done: p028, p131, p059, p138, p049 second badge (drawing differs from the ph
 p002 (kept as before/after).
 Three layers in one picture: an `overlays` entry with `print3` (the print photo warped into the old photo's frame and cut to
 the label, 2x size, made by print2old.py or by matching the two overlays) gives one slider with two handles: old | drawing | print.
+
+Owner, 30 Nov: "rotation is fine, avoid distorting unless it is really off" and "rather it look good than perfectly aligned": place with move/turn/size only (simfit.py), no bending; tilt only for photos really taken at an angle.
