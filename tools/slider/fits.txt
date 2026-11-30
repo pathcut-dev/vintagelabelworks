@@ -56,3 +56,4 @@ p186 split 30 Nov: p186 Check and Adjust (3-layer, simauto), p186b LB1119 French
 p108 split 1 Dec: badge/data plate/connections, owner scans (Cincinatti Electric Tool pictures 1-3) as old layers, drawings from that folder
 p114 1 Dec: 3-layer on p114-old (straight fit from hand points), print layer from p114-6 (full label)
 p141 1 Dec: on p141-old (owner asked), straight fit (simfit), print from p141-new
+p174 1 Dec: on white, not clear: drawing layer solid white inside the label edge; 'on clear' note removed from drawing; print layer placed by hand points (steep photo)
