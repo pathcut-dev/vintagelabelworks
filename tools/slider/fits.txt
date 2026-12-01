@@ -67,3 +67,4 @@ p057 1 Dec: laser -> inverted drawing; old = plate picture in the manual (p057-2
 30 Nov p036: drawing inverted (laser), red stamp text removed, 4 holes; old p036-2 turned straight (-2.6 deg) sl/p036o; overlay49/pr49
 30 Nov p122 merged into p036 (same plate): second slider on p122-old, drawT/p036b (=p036), overlay50/pr50
 1 Dec: p172 TPS=1 pointfit on p172-old (coil is round) "325,135>110,245;325,255>115,370;885,135>610,215;885,255>612,335;415,300>200,378;800,300>548,355;165,365>12,470;165,420>14,530;1045,365>755,440;1045,420>755,490;455,530>240,595;750,530>525,590;1130,320>815,430"; print by SIFT homography
+1 Dec: p124 on sl/p124b.jpg (p124-new with 110 px added at top so the dome shows), same points +110 y, REFINE=1 ALPHAINSIDE=1
