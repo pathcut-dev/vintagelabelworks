@@ -43,7 +43,7 @@
 
 <script src="assets/js/config.js?v=83"></script>
 <script src="assets/js/data.js?v=87"></script>
-<script src="assets/js/site.js?v=82"></script>
+<script src="assets/js/site.js?v=83"></script>
 <script>
   const form = document.getElementById("form"), msg = document.getElementById("msg"), photos = document.getElementById("photos");
   const send = document.getElementById("send"), hint = document.getElementById("photo-hint");
@@ -65,11 +65,17 @@
       const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
       const c = document.createElement("canvas");
       c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); // a see-through background turns white, not black
+      g.drawImage(bmp, 0, 0, c.width, c.height);
       const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
-      return blob ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+      if (!blob) return file;
+      const small = new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+      small.key = keyOf(file); // the photo it was made from, so adding that photo again is noticed
+      return small;
     } catch { return file; }
   }
+  const keyOf = (f) => f.key || `${f.name}|${f.size}|${f.lastModified}`;
   // Files picked so far: each pick adds to the list (picking again doesn't replace the earlier ones).
   let chosen = [], pending = Promise.resolve();
   const list = document.getElementById("file-list"), HINT = hint.textContent;
@@ -94,7 +100,8 @@
     photos.value = "";
     pending = pending.then(async () => {
       const room = MAX - chosen.length;
-      const take = picked.filter((f) => !chosen.some((c) => c.name === f.name && c.lastModified === f.lastModified)).slice(0, Math.max(0, room));
+      const have = new Set(chosen.map(keyOf));
+      const take = picked.filter((f) => !have.has(keyOf(f))).slice(0, Math.max(0, room));
       chosen.push(...await Promise.all(take.map(shrink)));
       render();
       if (picked.length > take.length && chosen.length >= MAX) show(`Only ${MAX} files can be sent. Remove one to add another.`);
