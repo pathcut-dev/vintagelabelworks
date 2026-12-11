@@ -37,7 +37,9 @@
   const restOf = (g) => { if (!hasSlider(g)) return (g.more || []).slice(g.before ? 0 : 1); const on = new Set(slidesOf(g).map((s) => s.on)); return [...[g.after, g.before].filter((x) => x && !on.has(x)), ...(g.more || []).filter((x) => !on.has(x))]; };
   // A slide may name its two tags ("left", "right") and its caption, e.g. a drawing under the finished label (p039).
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
-  const slider = (g, lazy, sl = slidesOf(g)[0]) => sl.print3 ? `<div class="cmpbox"><div class="cmp three${sl.stack ? " stack" : ""}" data-cmp data-three="1" role="slider" tabindex="0" aria-label="Drag either handle to compare the old label, the drawing and the finished label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" style="--x:33%;--y:67%">
+  // Trial: on these jobs the two handles sit near the top and bottom instead of both in the middle, so they don't cover the label.
+  const SPLIT = new Set(["p137"]);
+  const slider = (g, lazy, sl = slidesOf(g)[0]) => sl.print3 ? `<div class="cmpbox"><div class="cmp three${sl.stack ? " stack" : ""}${SPLIT.has(g.id) ? " split" : ""}" data-cmp data-three="1" role="slider" tabindex="0" aria-label="Drag either handle to compare the old label, the drawing and the finished label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" style="--x:33%;--y:67%">
     <img src="${esc(sl.on)}" alt="${esc(g.title)} - old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov2" src="${esc(sl.print3)}" alt="${esc(g.title)} - the finished label"${lazy ? ' loading="lazy"' : ""} draggable="false">
@@ -85,7 +87,12 @@
     const el = e.target.closest("[data-cmp]");
     if (!el || e.button > 0 || touches.size > 1) return;
     drag = { el, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId };
-    if (el.dataset.three) { const p = xAt(el, e), ax = getV(el, "x"), ay = getV(el, "y"); el.dataset.k = Math.abs(p - ax) < Math.abs(p - ay) ? "x" : "y"; }
+    if (el.dataset.three) {
+      const p = xAt(el, e), ax = getV(el, "x"), ay = getV(el, "y");
+      // split handles: when the two lines are close together, the top half of the picture moves the top handle, the bottom half the bottom one
+      const r = el.getBoundingClientRect();
+      el.dataset.k = el.classList.contains("split") && Math.abs(ax - ay) < 12 ? (e.clientY - r.top < r.height / 2 ? "x" : "y") : Math.abs(p - ax) < Math.abs(p - ay) ? "x" : "y";
+    }
   });
   document.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id || touches.size > 1) { if (touches.size > 1) drag = null; return; }

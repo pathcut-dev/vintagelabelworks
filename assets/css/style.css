@@ -177,6 +177,9 @@ label.add-files:has(+ .file-hidden:focus-visible) { outline: 3px solid var(--red
 .cmp img.ov2 { clip-path: inset(0 0 0 max(var(--x), var(--y))); }
 .cmp.three::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--y); width: 3px; margin-left: -1.5px; background: var(--brass); box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; z-index: 1; }
 .cmp .knob.k2 { left: var(--y); }
+/* split handles (trial): first handle near the top, second near the bottom, clear of the tags */
+.cmp.three.split .knob { top: max(26px, 16%); }
+.cmp.three.split .knob.k2 { top: min(84%, calc(100% - 50px)); }
 .cmp.three.stack img.ov { clip-path: inset(0 0 0 var(--x)); }
 .cmp.three.stack img.ov2 { clip-path: inset(0 0 0 var(--y)); }
 .cmp.stack.crossed .tag.m { display: none; }
