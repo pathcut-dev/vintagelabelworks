@@ -34,7 +34,12 @@
   const OLDON = new Set(["p070e", "p070d", "p070c", "p070b", "p020", "p200", "p052", "p178", "p074", "p039", "p041", "p022", "p003", "p062", "p110", "p153"]); // overlayOn is a photo of the old label
   const slidesOf = (g) => (g.overlays && g.overlays.length ? g.overlays : g.overlay && (g.overlayOn || g.before) ? [{ on: g.overlayOn || g.before, overlay: g.overlay, print: !!g.overlayOn && g.overlayOn !== g.after && !OLDON.has(g.id) }] : []);
   const hasSlider = (g) => slidesOf(g).length > 0;
-  const restOf = (g) => { if (!hasSlider(g)) return (g.more || []).slice(g.before ? 0 : 1); const on = new Set(slidesOf(g).map((s) => s.on)); return [...[g.after, g.before].filter((x) => x && !on.has(x)), ...(g.more || []).filter((x) => !on.has(x))]; };
+  // Under a three-layer slider the old photo is listed too (first), so the old label, the drawing and the finished label all show below it.
+  const restOf = (g) => {
+    if (!hasSlider(g)) return (g.more || []).slice(g.before ? 0 : 1);
+    const sl = slidesOf(g), old3 = sl.filter((s) => s.print3).map((s) => s.on), on = new Set(sl.filter((s) => !s.print3).map((s) => s.on));
+    return [...new Set([...old3, ...[g.after, g.before], ...(g.more || [])])].filter((x) => x && !on.has(x));
+  };
   // A slide may name its two tags ("left", "right") and its caption, e.g. a drawing under the finished label (p039).
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
   // Trial: on these jobs the two handles sit near the top and bottom instead of both in the middle, so they don't cover the label.
