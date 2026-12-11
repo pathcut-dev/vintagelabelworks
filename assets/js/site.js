@@ -101,6 +101,9 @@
     }
     if (drag.moved) { setX(drag.el, xAt(drag.el, e)); e.preventDefault(); }
   });
+  // Once a sideways drag has started, keep the page from scrolling for the rest of that touch,
+  // so moving the finger up or down mid-drag doesn't hand the gesture to the page (iPhone Safari cancels the drag).
+  document.addEventListener("touchmove", (e) => { if (drag && drag.moved && e.cancelable) e.preventDefault(); }, { passive: false });
   const end = () => { if (drag && drag.moved) drag.el.dataset.dragged = "1"; drag = null; };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", () => (drag = null));
   // a click straight after a drag is not a tap: swallow it
