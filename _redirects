@@ -8,3 +8,5 @@
 /_headers / 302
 /incoming/* / 302
 /incoming / 302
+/server/* / 302
+/server / 302

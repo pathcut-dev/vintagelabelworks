@@ -104,11 +104,11 @@
     const k = el.dataset.three ? el.dataset.k || "y" : "x"; setX(el, getV(el, k) + (e.key === "ArrowLeft" ? -5 : 5), k); e.preventDefault(); e.stopPropagation();
   });
 
-  let lb, savedY = 0;
+  let lb, savedY = 0, cameFrom = null;
   function open(g) {
     if (!lb) {
       lb = document.createElement("div");
-      lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Label photos and story");
       lb.innerHTML = `<button class="x" aria-label="Close">&times;</button><div class="inner"></div>`;
       lb.addEventListener("click", (e) => {
         if (e.target === lb || e.target.closest(".x")) return close();
@@ -129,15 +129,18 @@
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
       ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
-    savedY = window.scrollY; lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0; fitAll();
+    if (!lb.classList.contains("open")) { savedY = window.scrollY; cameFrom = document.activeElement; }
+    lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0; fitAll();
     const u = new URL(location.href); u.searchParams.set("job", g.id); history.replaceState(null, "", u);
     lb.querySelector(".x").focus({ preventScroll: true });
   }
   function close() {
-    if (!lb) return;
+    if (!lb || !lb.classList.contains("open")) return; // Escape on the page itself does nothing (it used to jump back up)
     lb.classList.remove("open"); document.body.style.overflow = "";
     window.scrollTo(0, savedY); // iPhone Safari jumps to the top when the page is unlocked: put it back where it was
     const u = new URL(location.href); u.searchParams.delete("job"); history.replaceState(null, "", u);
+    if (cameFrom && cameFrom.isConnected) cameFrom.focus({ preventScroll: true }); // back to the tile it was opened from
+    cameFrom = null;
   }
   window.VLW = { esc, shots, open, fitAll };
 })();

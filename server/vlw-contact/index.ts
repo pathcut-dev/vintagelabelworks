@@ -18,7 +18,7 @@ const DEFAULT_TO = "mattscher@hotmail.com";
 const MAX_FILES = 8;
 const MAX_BYTES = 15 * 1024 * 1024; // all files together
 const OK_EXT = new Set([
-  "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "tif", "tiff", "bmp",
+  "jpg", "jpeg", "jfif", "png", "gif", "webp", "avif", "heic", "heif", "tif", "tiff", "bmp",
   "pdf", "svg", "ai", "eps", "dxf", "cdr", "psd", "zip",
 ]);
 
