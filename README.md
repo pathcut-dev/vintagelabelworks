@@ -7,7 +7,7 @@ A plain HTML site (no build step, no server, no monthly fees). Open `index.html`
 | `index.html` | Short intro, one tile per category, how the labels are made |
 | `about.html` | Why and how the labels are made (from the first GarageJournal post) |
 | `category.html?c=<id>` | Grid of before/after pairs for one category; click one for the big view and story |
-| `contact.html` | Contact form with photos, emailed to you by FormSubmit |
+| `contact.html` | Contact form with photos and drawings, emailed to you by our own function (below) |
 | `thanks.html` | Shown after a message is sent |
 
 ## Editing
@@ -15,11 +15,12 @@ A plain HTML site (no build step, no server, no monthly fees). Open `index.html`
 - **Categories and jobs:** `assets/js/data.js`. `CATEGORIES` holds the home page tiles (name, description, cover photo). `GALLERY` has one line per job (category, title, after photo, before photo, story). Photos are in `images/work/`. Jobs `gj001`-`gj017` came from the GarageJournal thread (pages 1-10), added by hand.
 - **Look:** `assets/css/style.css`
 
-## Contact form (FormSubmit, free, no account)
-1. Put your email in `email` in `config.js` and publish.
-2. Send a test message from the Contact page. FormSubmit emails you an **Activate** link. Click it.
-3. Every message now arrives in your inbox, with photos attached. Replying goes straight to the customer.
-4. Optional, recommended: the activation email includes a random code. Put it in `formId` so your email address isn't visible in the page source.
+## Contact form (our own, no FormSubmit)
+The form posts to the Supabase edge function `vlw-contact` (source in `server/vlw-contact/index.ts`), in the same Supabase project as Sign Design and Cut. It emails each message through Resend, with the visitor's photos and drawings attached (up to 8 files, 15 MB) and Reply-To set to the visitor, so pressing Reply answers them.
+- **Where messages go:** `mattscher@hotmail.com`, or the `VLW_TO` secret on the function if set.
+- **Sent from:** the `MAIL_FROM` address already used by Sign Design and Cut, under the name "Vintage Label Works". To send from a vintagelabelworks.com address, verify that domain in Resend and set the `VLW_MAIL_FROM` secret, e.g. `Vintage Label Works <contact@vintagelabelworks.com>`.
+- **Redeploy after changing it:** `supabase functions deploy vlw-contact --no-verify-jwt`
+- The form's URL is `contactUrl` in `config.js`. Spam robots are caught by a hidden field (`_honey`).
 
 ## Going live on vintagelabelworks.com (Cloudflare Pages, free)
 1. Cloudflare dashboard > **Workers & Pages** > **Create** > **Pages** > **Connect to Git** and pick the GitHub repository with this site.

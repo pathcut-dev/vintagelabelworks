@@ -16,24 +16,22 @@
 <div class="wrap section">
   <span class="eyebrow">Contact</span>
   <h1>Ask about a label</h1>
-  <p class="lead">Have a question about a label or a restoration? Send a message, with photos if you have them, even of a label that's barely readable. I'll reply by email.</p>
+  <p class="lead">Have a question about a label or a restoration? Send a message, with photos or drawings if you have them, even of a label that's barely readable. I'll reply by email.</p>
 
   <div class="contact one" style="margin-top:28px">
-    <form id="form" method="POST" enctype="multipart/form-data">
+    <form id="form" method="POST" enctype="multipart/form-data" novalidate>
       <div class="row">
         <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
         <div><label for="email">Your email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
       </div>
       <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="Your question, the label's size and colors, anything else"></textarea></div>
       <div>
-        <label for="photos">Photos <span class="opt">(optional, up to 5)</span></label>
-        <input id="photos" name="attachment" type="file" accept="image/*" multiple>
-        <p class="hint" id="photo-hint">Straight-on photos in daylight work best. Photos are shrunk before sending.</p>
+        <label for="photos">Photos or drawings <span class="opt">(optional, up to 8 files)</span></label>
+        <input id="photos" type="file" multiple accept="image/*,.heic,.heif,.pdf,.svg,.ai,.eps,.dxf,.cdr,.psd,.zip">
+        <p class="hint" id="photo-hint">Photos, PDF, SVG, AI, EPS or DXF. Straight-on photos in daylight work best. Photos are shrunk before sending.</p>
       </div>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_subject" id="subject" value="New message - Vintage Label Works">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" id="next">
+      <input type="hidden" name="about" id="about">
       <div id="msg"></div>
       <div><button class="btn red" type="submit" id="send">Send message</button></div>
     </form>
@@ -41,26 +39,25 @@
   </div>
 </div>
 
-<script src="assets/js/config.js?v=82"></script>
+<script src="assets/js/config.js?v=83"></script>
 <script src="assets/js/data.js?v=87"></script>
 <script src="assets/js/site.js?v=82"></script>
 <script>
   const form = document.getElementById("form"), msg = document.getElementById("msg"), photos = document.getElementById("photos");
-  const to = SITE.formId || SITE.email;
-  if (to) form.action = "https://formsubmit.co/" + encodeURIComponent(to);
-  document.getElementById("next").value = new URL("thanks.html", location.href).href;
+  const send = document.getElementById("send"), hint = document.getElementById("photo-hint");
+  const MAX = 8, MAX_MB = 15;
+  const show = (text) => { msg.innerHTML = `<div class="notice err"></div>`; msg.firstChild.textContent = text; };
 
   // Arrived from a gallery photo: start the message with that label's name.
   const about = new URLSearchParams(location.search).get("about");
   if (about) {
     document.getElementById("message").value = `I'm interested in a label like your "${about}".\n\n`;
-    document.getElementById("subject").value = `Label request: ${about}`;
+    document.getElementById("about").value = about;
   }
 
-  // Shrink photos in the browser (phone photos are 3-5 MB) so the email stays small.
-  const MAX = 5;
+  // Shrink photos in the browser (phone photos are 3-5 MB) so the email stays small. Other files are sent as they are.
   async function shrink(file) {
-    if (!file.type.startsWith("image/") || file.size < 600 * 1024) return file;
+    if (!/^image\/(jpeg|png|webp|bmp)$/.test(file.type) || file.size < 600 * 1024) return file;
     try {
       const bmp = await createImageBitmap(file);
       const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
@@ -69,28 +66,43 @@
       c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
       const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
       return blob ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
-    } catch { return file; } // a format this browser can't open (e.g. HEIC) is sent as is
+    } catch { return file; }
   }
-  photos.addEventListener("change", async () => {
+  let ready = Promise.resolve([]);
+  photos.addEventListener("change", () => {
+    msg.innerHTML = "";
     let files = [...photos.files];
-    const hint = document.getElementById("photo-hint");
-    if (files.length > MAX) { files = files.slice(0, MAX); hint.textContent = `Only the first ${MAX} photos will be sent.`; }
-    if (!window.DataTransfer) return;
-    const dt = new DataTransfer();
-    for (const f of files) dt.items.add(await shrink(f));
-    photos.files = dt.files;
-    const mb = [...dt.files].reduce((a, f) => a + f.size, 0) / 1048576;
-    hint.textContent = `${dt.files.length} photo${dt.files.length === 1 ? "" : "s"} ready (${mb.toFixed(1)} MB).`;
+    if (files.length > MAX) files = files.slice(0, MAX);
+    ready = Promise.all(files.map(shrink)).then((list) => {
+      const mb = list.reduce((a, f) => a + f.size, 0) / 1048576;
+      hint.textContent = `${list.length} file${list.length === 1 ? "" : "s"} ready (${mb.toFixed(1)} MB)` +
+        (photos.files.length > MAX ? `. Only the first ${MAX} will be sent.` : ".");
+      return list;
+    });
   });
 
-  form.addEventListener("submit", (e) => {
-    if (!to) { e.preventDefault(); msg.innerHTML = `<div class="notice err">The form isn't connected to an email address yet.</div>`; return; }
-    const mb = [...photos.files].reduce((a, f) => a + f.size, 0) / 1048576;
-    if (mb > 9) { e.preventDefault(); msg.innerHTML = `<div class="notice err">The photos add up to ${mb.toFixed(1)} MB. Please send fewer or smaller photos.</div>`; return; }
-    document.getElementById("send").disabled = true;
-    document.getElementById("send").textContent = "Sending...";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (!SITE.contactUrl) { show("The form isn't connected yet."); return; }
+    const files = await ready;
+    const mb = files.reduce((a, f) => a + f.size, 0) / 1048576;
+    if (mb > MAX_MB) { show(`The files add up to ${mb.toFixed(1)} MB. Please send fewer or smaller files (under ${MAX_MB} MB).`); return; }
+
+    const data = new FormData(form);
+    for (const f of files) data.append("files", f, f.name);
+    send.disabled = true; send.textContent = "Sending..."; msg.innerHTML = "";
+    try {
+      const r = await fetch(SITE.contactUrl, { method: "POST", body: data });
+      const out = await r.json().catch(() => ({}));
+      if (r.ok && out.ok) { location.href = "thanks.html"; return; }
+      show(out.error || "Your message couldn't be sent. Please try again in a minute.");
+    } catch {
+      show("Your message couldn't be sent. Please check your connection and try again.");
+    }
+    send.disabled = false; send.textContent = "Send message";
   });
-  window.addEventListener("pageshow", () => { const b = document.getElementById("send"); b.disabled = false; b.textContent = "Send message"; });
+  window.addEventListener("pageshow", () => { send.disabled = false; send.textContent = "Send message"; });
 </script>
 </body>
 </html>
