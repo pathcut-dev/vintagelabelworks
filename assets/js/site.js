@@ -108,9 +108,24 @@
   });
   // Once a sideways drag has started, keep the page from scrolling for the rest of that touch,
   // so moving the finger up or down mid-drag doesn't hand the gesture to the page (iPhone Safari cancels the drag).
-  document.addEventListener("touchmove", (e) => { if (drag && drag.moved && e.cancelable) e.preventDefault(); }, { passive: false });
+  // The decision (slide or scroll) is made here, on the touch itself, so it is in place before the browser decides to scroll,
+  // and the handle follows the touch even if the browser has cancelled the pointer.
+  document.addEventListener("touchmove", (e) => {
+    if (!drag || e.touches.length > 1) return;
+    const t = e.touches[0];
+    if (!drag.moved) {
+      const dx = Math.abs(t.clientX - drag.x0), dy = Math.abs(t.clientY - drag.y0);
+      if (dx > 5 && dx > dy) drag.moved = true; else return;
+    }
+    if (e.cancelable) e.preventDefault();
+    setX(drag.el, xAt(drag.el, t));
+  }, { passive: false });
   const end = () => { if (drag && drag.moved) drag.el.dataset.dragged = "1"; drag = null; };
-  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", () => (drag = null));
+  document.addEventListener("pointerup", end);
+  // a cancelled pointer ends the drag, unless it is a touch already sliding: then the touch's own end does
+  document.addEventListener("pointercancel", (e) => { if (!(drag && drag.moved && e.pointerType === "touch")) drag = null; });
+  document.addEventListener("touchend", (e) => { if (!e.touches.length) end(); });
+  document.addEventListener("touchcancel", () => (drag = null));
   // a click straight after a drag is not a tap: swallow it
   document.addEventListener("click", (e) => { const el = e.target.closest("[data-cmp]"); if (el && el.dataset.dragged) { delete el.dataset.dragged; e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener("keydown", (e) => {
