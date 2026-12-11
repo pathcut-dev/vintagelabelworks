@@ -142,8 +142,6 @@
       lb.innerHTML = `<button class="x" aria-label="Close">&times;</button><div class="inner"></div>`;
       lb.addEventListener("click", (e) => {
         if (e.target === lb || e.target.closest(".x")) return close();
-        const t = e.target.closest("[data-more]");
-        if (t) lb.querySelector("#more-" + t.dataset.more).scrollIntoView({ behavior: "smooth", block: "start" });
       });
       document.addEventListener("keydown", (e) => e.key === "Escape" && close());
       document.body.append(lb);
@@ -153,11 +151,17 @@
     const top = hasSlider(g)
       ? slidesOf(g).map((sl, i, all) => `<figure class="compare">${slider(g, false, sl)}<figcaption>${sl.print3 ? "The old label, the drawing and the finished label: drag either handle to compare" : sl.caption ? esc(sl.caption) : `${g.levels ? (sl.print ? "Step 2 - the drawing and the finished label" : "Step 1 - the old label and the drawing") : `${sl.print ? "The printed label" : "The old label"}${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""} and the drawing`}: drag the handle to compare`}</figcaption></figure>`).join("")
       : `<div class="big ${p ? "" : "one"}">${p ? fig(p[0], p[1]) + fig(p[2], p[3]) : fig(g.after, "Reproduction")}</div>`;
+    // Photos straight under the slider, in order: the original, the drawing(s), then the new label and any others.
+    const isOld = (m) => m === g.before || slidesOf(g).some((s) => s.print3 && s.on === m);
+    const drawings = g.drawings || (g.drawing ? [g.drawing] : []);
+    const photos = [
+      ...rest.filter(isOld).map((m) => [m, "Original", ""]),
+      ...drawings.map((d, i, all) => [d, `Drawing${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""}`, " drawing"]),
+      ...rest.filter((m) => !isOld(m)).map((m) => [m, m === g.after ? "New" : "", ""]),
+    ];
     lb.querySelector(".inner").innerHTML = `${top}
-      ${rest.length ? `<div class="strip"><span>${rest.length} more photo${rest.length > 1 ? "s" : ""}:</span>${rest.map((m, k) => `<button data-more="${k}" aria-label="Show photo ${k + 1}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>` : ""}
-      ${(g.drawings || (g.drawing ? [g.drawing] : [])).map((d, i, all) => `<figure class="drawing"><img src="${esc(d)}" alt="${esc(g.title)} - the drawing${all.length > 1 ? " " + (i + 1) : ""}" loading="lazy"><figcaption>The drawing${all.length > 1 ? ` ${i + 1} of ${all.length}` : ""}</figcaption></figure>`).join("")}
+      ${photos.length ? `<div class="photos">${photos.map(([src, cap, cls]) => `<figure class="photo${cls}"><img src="${esc(src)}" alt="${esc(g.title)}${cap ? " - " + esc(cap.toLowerCase()) : ""}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
       <h3>${esc(g.title)}</h3><p>${esc(g.story || "")}</p>
-      ${rest.length ? `<h4 class="more-head">More photos</h4><div class="more-photos">${rest.map((m, k) => `<img id="more-${k}" src="${esc(m)}" alt="${esc(g.title)} - photo ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
       <a class="btn red" href="contact.html?about=${encodeURIComponent(g.title)}">Ask about this label</a>`;
     if (!lb.classList.contains("open")) { savedY = window.scrollY; cameFrom = document.activeElement; }
     lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.scrollTop = 0; fitAll();
