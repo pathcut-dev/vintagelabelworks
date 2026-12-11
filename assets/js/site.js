@@ -42,9 +42,8 @@
   };
   // A slide may name its two tags ("left", "right") and its caption, e.g. a drawing under the finished label (p039).
   // Slider: the old label, with the drawing (bent to fit the photo) laid over its right-hand part.
-  // Trial: on these jobs the two handles sit near the top and bottom instead of both in the middle, so they don't cover the label.
-  const SPLIT = new Set(["p137"]);
-  const slider = (g, lazy, sl = slidesOf(g)[0]) => sl.print3 ? `<div class="cmpbox"><div class="cmp three${sl.stack ? " stack" : ""}${SPLIT.has(g.id) ? " split" : ""}" data-cmp data-three="1" role="slider" tabindex="0" aria-label="Drag either handle to compare the old label, the drawing and the finished label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" style="--x:33%;--y:67%">
+  // Three-layer sliders: the two handles sit near the top and bottom ("split") instead of both in the middle, so they don't cover the label.
+  const slider = (g, lazy, sl = slidesOf(g)[0]) => sl.print3 ? `<div class="cmpbox"><div class="cmp three${sl.stack ? " stack" : ""} split" data-cmp data-three="1" role="slider" tabindex="0" aria-label="Drag either handle to compare the old label, the drawing and the finished label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" style="--x:33%;--y:67%">
     <img src="${esc(sl.on)}" alt="${esc(g.title)} - old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov" src="${esc(sl.overlay)}" alt="${esc(g.title)} - the drawing on the old label"${lazy ? ' loading="lazy"' : ""} draggable="false">
     <img class="ov2" src="${esc(sl.print3)}" alt="${esc(g.title)} - the finished label"${lazy ? ' loading="lazy"' : ""} draggable="false">
