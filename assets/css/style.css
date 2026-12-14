@@ -87,6 +87,14 @@ p { margin: 0 0 1em; }
 .pair .cap { padding: 10px 14px 12px; }
 .pair h3 { margin: 0; font-size: .98rem; }
 @media (max-width: 420px) { .pairs { grid-template-columns: 1fr; } }
+/* search (home page box, and the small box in the header of the other pages) */
+.search { max-width: 520px; margin-bottom: 22px; }
+.search input { font-size: 1.05rem; }
+.found { color: var(--ink-2); margin: -8px 0 18px; }
+.pair .cap small { display: block; color: var(--ink-2); font-size: .82rem; margin-top: 2px; }
+.nav-links { align-items: center; }
+.nav-search input { width: 150px; padding: 6px 10px; font-size: .9rem; border-width: 2px; }
+@media (max-width: 600px) { .nav-search { display: none; } }
 
 /* big view */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: #141310; display: none; overflow: auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)); }

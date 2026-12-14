@@ -16,7 +16,7 @@
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `<div class="wrap nav">${brand}
-    <nav class="nav-links"><a href="index.html" class="${page === "home" ? "active" : ""}">Work</a><a href="about.html" class="${page === "about" ? "active" : ""}">About</a><a href="contact.html" class="${page === "contact" ? "active" : ""}">Contact</a></nav></div>`;
+    <nav class="nav-links"><a href="index.html" class="${page === "home" ? "active" : ""}">Work</a><a href="about.html" class="${page === "about" ? "active" : ""}">About</a><a href="contact.html" class="${page === "contact" ? "active" : ""}">Contact</a>${page === "home" ? "" : `<form class="nav-search" action="index.html" role="search"><input type="search" name="q" placeholder="Search labels" aria-label="Search labels"></form>`}</nav></div>`;
   document.body.prepend(header);
 
   const footer = document.createElement("footer");

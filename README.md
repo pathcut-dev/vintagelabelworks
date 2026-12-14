@@ -14,6 +14,7 @@ A plain HTML site (no build step, no server, no monthly fees). Open `index.html`
 - **Name, email, Instagram link:** `assets/js/config.js`
 - **Categories and jobs:** `assets/js/data.js`. `CATEGORIES` holds the home page tiles (name, description, cover photo). `GALLERY` has one line per job (category, title, after photo, before photo, story). Photos are in `images/work/`. Jobs `gj001`-`gj017` came from the GarageJournal thread (pages 1-10), added by hand.
 - **Look:** `assets/css/style.css`
+- **Search:** the box on the home page finds jobs by the words in their title, story and category name (every word typed must be there); `index.html?q=delta` searches straight away, which is what the small box in the header of the other pages does. Nothing to update: it reads `data.js`.
 
 ## Contact form (our own, no FormSubmit)
 The form posts to the Supabase edge function `vlw-contact` (source in `server/vlw-contact/index.ts`), in the same Supabase project as Sign Design and Cut. It emails each message through Resend, with the visitor's photos and drawings attached (up to 8 files, 15 MB) and Reply-To set to the visitor, so pressing Reply answers them.
