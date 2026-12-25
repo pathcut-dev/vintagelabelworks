@@ -6,6 +6,7 @@
 //
 // Lives in the Supabase project that also runs Sign Design and Cut's activation-email, and reuses its secrets.
 // Deploy:  supabase functions deploy vlw-contact --no-verify-jwt   (it is public: anyone may send the form)
+// Database: run rate_limit.sql once (at most 5 messages an hour from one address, 40 a day in all).
 // Secrets: RESEND_API_KEY, MAIL_FROM (already set). Optional: VLW_TO (where messages go),
 //          VLW_MAIL_FROM (sender, e.g. "Vintage Label Works <contact@vintagelabelworks.com>" once that
 //          domain is verified in Resend; otherwise the address in MAIL_FROM is used, under this site's name).
@@ -42,10 +43,32 @@ function sender(): string {
   return addr ? `${SITE} <${addr}>` : "";
 }
 
+/** May one more message be sent? "" yes, "you" / "all": too many (rate_limit.sql counts them). When the count itself
+ *  can't be reached the message goes out: a customer's message matters more. */
+async function tooMany(req: Request): Promise<string> {
+  const url = env("SUPABASE_URL"), key = env("SUPABASE_SERVICE_ROLE_KEY");
+  // (cf-connecting-ip first: the visitor can't write that one themselves)
+  const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim().slice(0, 60);
+  const headers: Record<string, string> = { apikey: key, "Content-Type": "application/json" };
+  if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
+  try {
+    const r = await fetch(`${url}/rest/v1/rpc/vlw_contact_try`, { method: "POST", headers, body: JSON.stringify({ p_ip: ip }) });
+    if (r.ok) return String(await r.json() ?? "");
+    console.error(`vlw-contact: count ${r.status} ${await r.text()}`);
+  } catch (e) {
+    console.error(`vlw-contact: count ${String(e)}`);
+  }
+  return "";
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return reply(405, { error: "Use the form on the Contact page." });
 
+  // far more than the files may be (checked again below): not even read
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES + 1024 * 1024) {
+    return reply(413, { error: "The files are too big. Please keep them under 15 MB together." });
+  }
   let form: FormData;
   try {
     form = await req.formData();
@@ -84,6 +107,13 @@ Deno.serve(async (req) => {
   if (!apiKey || !from) {
     console.error("vlw-contact: RESEND_API_KEY or MAIL_FROM is not set");
     return reply(500, { error: "The form isn't working right now. Please email instead." });
+  }
+
+  const many = await tooMany(req);
+  if (many) {
+    return reply(429, { error: many === "you"
+      ? "You've sent several messages in the last hour. Please try again later, or email instead."
+      : "The form has had too many messages today. Please email instead." });
   }
 
   const attachments = [];

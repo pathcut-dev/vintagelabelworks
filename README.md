@@ -19,6 +19,7 @@ A plain HTML site (no build step, no server, no monthly fees). Open `index.html`
 The form posts to the Supabase edge function `vlw-contact` (source in `server/vlw-contact/index.ts`), in the same Supabase project as Sign Design and Cut. It emails each message through Resend, with the visitor's photos and drawings attached (up to 8 files, 15 MB) and Reply-To set to the visitor, so pressing Reply answers them.
 - **Where messages go:** `mattscher@hotmail.com`, or the `VLW_TO` secret on the function if set.
 - **Sent from:** the `MAIL_FROM` address already used by Sign Design and Cut, under the name "Vintage Label Works". To send from a vintagelabelworks.com address, verify that domain in Resend and set the `VLW_MAIL_FROM` secret, e.g. `Vintage Label Works <contact@vintagelabelworks.com>`.
+- **Not flooded by robots:** at most 5 messages an hour from one internet address and 40 a day in all (`server/vlw-contact/rate_limit.sql`, run once in the SQL Editor).
 - **Redeploy after changing it:** `supabase functions deploy vlw-contact --no-verify-jwt`
 - The form's URL is `contactUrl` in `config.js`. Spam robots are caught by a hidden field (`_honey`).
 
